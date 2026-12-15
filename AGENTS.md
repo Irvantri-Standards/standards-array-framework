@@ -2,7 +2,7 @@
 
 SAF is an Irvantri Standards project specification for structured two-dimensional arrays.
 
-> **Adoption status:** The owner accepted the governance direction on 2026-12-15; implementation, assurance and conformance verification remain open. See [ADR 0001](docs/adr/0001-adopt-standards-design.md) and [adoption status](docs/standards-conformance.md).
+> **Adoption status:** Governance direction and limited SAF-scoped platform assurance accepted on 2026-12-15; full conformance verification and Inspector qualification remain open. See [ADR 0001](docs/adr/0001-adopt-standards-design.md) and [adoption status](docs/standards-conformance.md).
 
 The workflow follows Standards Design [G01](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/G_Processes-and-Delivery/G01_Change-Workflow-and-Roles.md), [G03](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/G_Processes-and-Delivery/G03_Inspection-Audit-and-Review.md), [H01](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/H_Quality-Security-and-Integrity/H01_Verification-Gates-and-CI.md), and [H02](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/H_Quality-Security-and-Integrity/H02_Agent-Access-and-Supply-Chain-Security.md); [G02](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/G_Processes-and-Delivery/G02_Release-Deploy-and-Rollback.md) is not applicable while SAF has no production deployment.
 
@@ -48,9 +48,18 @@ Check command: `node --check scripts/verify.mjs && node scripts/verify.mjs`. The
 
 | Platform | Entry file | Capabilities / role | Why we use it | Last verified |
 | --- | --- | --- | --- | --- |
-| ChatGPT (Web) | AGENTS.md | Proposed for SAF; none verified for SAF; read and GitHub-native preflight evidence only, not accepted assurance | Documentation and governance proposal | Not verified for SAF |
+| ChatGPT (Web) | AGENTS.md | Active, limited scope: READ:repo, CI:github-actions:read, EXEC:local, GH:issue — all direct, conditional; see conditions below | Repository and CI evidence gathering, synthetic check and assessment issue evidence | 2026-12-15 |
 
-The existing Standards Design accepted assessment is repository-scoped. This proposed row does not register a platform as active or confer authority.
+Assessment: [PA-SAF-20261215-001 report](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725651736), [corrected E-03](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725684822), [independent Codex review](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725766569), [Owner acceptance](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725929143). Environment: assessed ChatGPT (Web), connected Owner session and SAF repository only; local synthetic command in assessed Linux/Node v22.16.0 sandbox. No independent shell trace; corrected E-03 accepted by Owner. No transfer of Standards Design assurance.
+
+| Operation | Mode / assurance | Scope / evidence |
+| --- | --- | --- |
+| READ:repo | direct / conditional | SAF file retrieval at specified ref; E-01 |
+| CI:github-actions:read | direct / conditional | Existing SAF workflow results and job logs only; E-02 |
+| EXEC:local | direct / conditional | Assessed synthetic integer sum check only; corrected E-03; no full repository execution |
+| GH:issue | direct / conditional | Authorized assessment comments and readback on Issue #6 only; E-04 |
+
+CAP-SAFE-01/02 are conditions, not operations; E-05 and independent scan of the assessed evidence snapshot. Accepted 2026-12-15; review due 2027-03-15 or sooner on a material runtime, harness, account, connection, integration, permission, repository or toolchain change, a failed operation or a request for expanded scope. On lapse, treat the affected operation as unverified. No broader issue operations, EDIT, GIT, GH:pr, dispatch, pinned-toolchain execution or production editing accepted. No merge, deployment, publication, settings, permission or credentials changes, or full G03 Inspector qualification authorized. Registration records Owner acceptance, not authority expansion.
 
 ### R2 paths
 
