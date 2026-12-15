@@ -1,5 +1,11 @@
 # Changelog
 
+## Proposed v0.4.0 — Draft (2026-12-15)
+
+- Align document-control metadata, draft notice, dated reference list, table captions, selected unit and currency presentation, and revision history with applicable Standards Design conventions.
+- Retain all 16 numbered chapters and the 17 original content tables, plus a revision history table. No derivation contracts, dependency rules, invariants, examples' numeric values, or array forms changed.
+- Formal export, full editorial review, and owner acceptance remain pending; no license or Approved baseline has been issued.
+
 ## Unreleased — Consolidated working draft (2026-12-15)
 
 - Consolidated eight historical source documents into one specification using the November 2026 Draft 0.3 as the baseline.

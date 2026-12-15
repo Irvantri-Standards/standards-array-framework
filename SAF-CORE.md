@@ -2,11 +2,39 @@
 
 **Consolidated Master Specification and Guidance**
 
-SAF-CORE \| Consolidated working draft \| 15 December 2026 \| Irvantri Standards
+**Document code:** `SAF-CORE`  
+**Version:** `v0.4.0` (proposed draft iteration; owner acceptance pending)  
+**Status:** Draft  
+**Revision date:** `2026-12-15`  
+**Publisher:** Irvantri Standards  
+**Owner / Approver:** Pending confirmation by the Repository Owner  
+**Baseline:** Draft 0.3, revised `2026-11-01`  
+**Classification:** Internal project specification; not an Approved Standards Design library item.
 
-Status: Draft for owner review; not an approved new release. Core baseline: Draft 0.3, revised 1 November 2026\. Earlier conceptual and implementation material is incorporated without changing the baseline's essential rules.
+> Draft — v0.4.0 | Non-Binding Working Copy. Do not distribute as an Approved baseline.
+
+A member of Irvantri Group
+
+Earlier conceptual and implementation material is incorporated without changing the baseline's essential rules.
 
 Reading guide: Sections 1–12 define the core and original worked examples. Section 13 adds earlier domain examples. Section 14 provides informative implementation guidance. Section 15 records editorial resolutions, open items and source provenance. Use the GitHub document outline to navigate.
+
+## Applicable Standards Design references
+
+SAF is a project specification that consumes applicable approved Standards Design standards, not an item in its Library Index (A01 §2.2, §5.1.4). The following editions informed this editorial alignment; the latest applicable approved edition prevails. Historical SAF sources are listed separately in Section 15.3.
+
+- [A01 (v4.0.0)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/A_Governance/A01_Document-Control.md) — §2.2, §5.1.4, §5.5 — project classification, precedence, and adopted draft version convention.
+- [A02 (v5.0.0)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/A_Governance/A02_Taxonomy-and-Naming.md) — §2, §5.7 — taxonomy boundaries and citations.
+- [A03 (v1.4.0)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/A_Governance/A03_Entity-and-Brand-Architecture.md) — §5.1–5.6 — corporate attribution and external offering approval.
+- [C01 (v1.1.2)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/C_Information-and-Verbal/C01_Voice-Tone-and-Plain-Language.md) — §5.3, §5.4, §5.6 — clear writing and en-US.
+- [C02 (v1.4.0)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/C_Information-and-Verbal/C02_Terminology-and-Vocabulary.md) — §5.3–5.4 — registered offerings and status vocabulary.
+- [C03 (v1.0.1)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/C_Information-and-Verbal/C03_Technical-and-UX-Writing.md) — §5.5 — technical documentation.
+- [C04 (v1.0.2)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/C_Information-and-Verbal/C04_Data-Dates-and-Citations.md) — §5.1–5.5 — dates, units, tables, and citations.
+- [E01 (v2.7.2)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/E_Documents-and-Print/E01_Formal-Document-Layout.md) — §5.1–5.2, §5.4, §5.5.12 — formal document presentation and Standards Pageworks.
+- [E02 (v1.1.1)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/E_Documents-and-Print/E02_Versioning-and-Draft-Marking.md) — §5.1–5.3 — version, revision history, and draft notice.
+- [E05 (v2.2.2)](https://github.com/Irvantri-Standards/standards-design/blob/main/01_Standards/E_Documents-and-Print/E05_Document-Body-Elements.md) — §5.1, §5.2.3, §5.4, §5.8 — body authoring and export controls.
+
+This Markdown working copy is not a verified formal document export. Before formal distribution, use [Standards Pageworks](https://github.com/Irvantri-Standards/standards-pageworks), applying E01, E02, E05, and their applicable visual foundations. Transfer metadata into the cover and running header/footer, use automatic heading and table numbering, and verify the rendered output. Do not claim formal conformance from this source alone. External offering registration and licensing decisions remain subject to the owner.
 
 ## 1 Introduction
 
@@ -25,6 +53,8 @@ SAF provides a shared vocabulary and rules for describing these regions, their r
 SAF addresses region meanings and relationships. It does not prescribe a software environment, storage mechanism, programming language, user interface, or metadata serialization format. Its notation addresses regions, not individual cells or sub-ranges.
 
 SAF separates three concerns while binding semantic roles to a declared logical layout:
+
+Table: SAF layers
 
 | Layer | Question | Concern |
 | :---- | :---- | :---- |
@@ -70,6 +100,8 @@ An SAF array may be represented in a spreadsheet, database, JSON document, progr
 Platform neutrality does not require every host to store a physical bottom row or rightmost column. The representation must make the logical mapping clear enough to interpret the selected form and its declarations.
 
 ## 2 Vocabulary at a Glance
+
+Table: SAF vocabulary and region codes
 
 | Term | Code | Meaning |
 | :---- | :---- | :---- |
@@ -117,6 +149,8 @@ Total, where present, is the right-most column. Its Detail positions hold row-le
 
 The Full form has the following intersections:
 
+Table: Full-form region intersections
+
 | Row region | Condition | Field | Total |
 | :---- | :---- | :---- | :---- |
 | Header | Anchor | Field labels | Total label |
@@ -134,6 +168,8 @@ The labels “Total” at h.t and “Global” at g.c are conventions where thos
 Every SAF array contains exactly one Header row, exactly one Condition column, one or more Field columns, and a Detail region containing zero or more rows.
 
 Global and Total are optional. Their presence determines the array’s form:
+
+Table: Declared array forms and minimum dimensions
 
 | Form | Global row | Total column | Yield | Minimum rows × columns |
 | :---- | :---- | :---- | :---- | :---- |
@@ -235,6 +271,8 @@ For example, one array may calculate an invoice amount and a second may use that
 
 A Derivation Specification describes how a derived value is produced. Its properties are standardized conceptually; their serialization is not prescribed here.
 
+Table: Derivation specification properties
+
 | Property | Meaning |
 | :---- | :---- |
 | scope | What the derivation runs over, such as rows, a selected region, or Nucleus |
@@ -298,6 +336,8 @@ Platform neutrality means that SAF’s semantic model is independent of a partic
 
 Yield is the declared terminal result of a Full array. It is distinct from Global and Total and is not necessarily their sum. Every Full array declares a Yield Mode and a Yield Derivation, explicitly or through a profile.
 
+Table: Yield modes and inputs
+
 | Mode | Input regions | Meaning |
 | :---- | :---- | :---- |
 | Nucleus-wide | Nucleus | Derives the result from source data as a whole |
@@ -340,6 +380,8 @@ A semantic type such as quantity or rate does not, by itself, establish unit com
 
 A conforming interpretation distinguishes at least these states:
 
+Table: Value states
+
 | State | Meaning |
 | :---- | :---- |
 | Populated | A value is present |
@@ -357,6 +399,8 @@ A display symbol such as a dash does not establish a value state by itself; its 
 ### Empty Cells and Empty Input Sets
 
 Empty cells are explicit, never implied by absence. Every derivation declares an empty-cell policy, directly or through an applicable array declaration, Field declaration, or profile.
+
+Table: Empty-cell policies
 
 | Policy | Effect of an empty input cell |
 | :---- | :---- |
@@ -439,6 +483,8 @@ A validation report SHOULD identify the checks performed, the declarations and p
 
 Structural validation establishes that regions are correctly organized. Derivation validation assesses whether declared computations and dependencies are followed. Metadata validation assesses whether the declarations needed to interpret and evaluate the array are present and consistent.
 
+Table: Validation scopes
+
 | Scope | Checks within this scope |
 | :---- | :---- |
 | Structural | Declared form, region presence and placement, one Header row and Condition column, Field count, and stable unique Field identifiers |
@@ -454,8 +500,10 @@ Successful validation does not, by itself, establish that source data is accurat
 
 The array inventory uses the Source-only form.
 
-| Inventory Item | Category | Quantity |
-| :---- | :---- | :---- |
+Table: Source-only inventory example
+
+| Inventory Item | Category | Quantity (items) |
+| :---- | :---- | ----: |
 | Widget | Component | 10 |
 | Gadget | Assembly | 6 |
 | Bolt | Fastener | 100 |
@@ -469,6 +517,8 @@ Nucleus contains the category and quantity values. Category illustrates that a F
 Global, Total, and Yield are absent. No internal derivations are required. Body and Nucleus cover the same cells in this form.
 
 The array remains an SAF array because its structure and semantic roles are declared, even though it provides no summary calculations.
+
+Table: Inventory region references
 
 | Region | Reference | Content |
 | :---- | :---- | :---- |
@@ -484,8 +534,10 @@ To represent an empty inventory, retain Header and the Field definitions and use
 
 The array invoice uses the Full form. Quantity counts individual items, and Rate is expressed in USD per item.
 
-| Invoice Item | Quantity | Rate | Total |
-| :---- | :---- | :---- | :---- |
+Table: Full invoice example
+
+| Invoice Item | Quantity (items) | Rate (USD/item) | Total (USD) |
+| :---- | ----: | ----: | ----: |
 | Widget | 10 | 5.00 | 50.00 |
 | Gadget | 6 | 12.50 | 75.00 |
 | Bolt | 100 | 0.25 | 25.00 |
@@ -501,15 +553,17 @@ All Detail rows are eligible. This example uses exact decimal arithmetic without
 
 The Global quantity of 116 means 116 individual items across the three product categories. It does not imply that the products are interchangeable.
 
-Yield uses Global–Total mode and reads only the Detail-row Total values. It is 150.00 USD. The additive cross-foot check does not apply: Global summarizes item quantities, whereas Total contains monetary amounts.
+Yield uses Global–Total mode and reads only the Detail-row Total values. It is USD 150.00. The additive cross-foot check does not apply: Global summarizes item quantities, whereas Total contains monetary amounts.
+
+Table: Invoice region references
 
 | Region | Reference | Content |
 | :---- | :---- | :---- |
 | Anchor | invoice.a | Invoice Item |
 | Nucleus | invoice.n | Six Quantity and Rate source values |
 | Column derivations | invoice.g.f | 116 items; not applicable for Rate |
-| Row derivations | invoice.d.t | 50.00, 75.00, and 25.00 USD |
-| Yield | invoice.y | 150.00 USD |
+| Row derivations | invoice.d.t | USD 50.00, USD 75.00, and USD 25.00 |
+| Yield | invoice.y | USD 150.00 |
 
 A row’s share of the invoice, such as Widget’s 50/150, is relative to a derived result. Under D5, that calculation belongs in a second SAF array populated from the first.
 
@@ -521,8 +575,10 @@ The declarations above explain the example; production profiles or applications 
 
 The early formal core and Draft 0.1 use the following Full array, named qty, to demonstrate a valid cross-foot. The Fields qone, qtwo and qthree are declared quantities in the same unit; all eligible values contribute to both directions. All Global and Total operations are SUM.
 
+Table: Additive quarterly quantity example (all numeric columns use the same declared quantity unit)
+
 | Product | Q1 | Q2 | Q3 | Total |
-| :---- | :---- | :---- | :---- | :---- |
+| :---- | ----: | ----: | ----: | ----: |
 | A | 10 | 20 | 30 | 60 |
 | B | 5 | 15 | 25 | 45 |
 | C | 8 | 12 | 20 | 40 |
@@ -534,8 +590,10 @@ Nucleus-wide SUM gives 145\. Global–Total SUM over either the three Global Fie
 
 A Full array named cargo tracks initial and final tonnage for two holds. The Field identifiers are initial and final, both in tonnes. Global for each Field is SUM of that Field; Total is final − initial within each row. Yield uses Global–Total mode with SUM of Detail Total values.
 
+Table: Cargo draft-survey example
+
 | Hold ID | Initial draft tonnage (t) | Final draft tonnage (t) | Net cargo weight (t) |
-| :---- | :---- | :---- | :---- |
+| :---- | ----: | ----: | ----: |
 | Hold 1 | 4,500 | 12,300 | 7,800 |
 | Hold 2 | 4,200 | 12,000 | 7,800 |
 | Vessel Total | 8,700 | 24,300 | 15,600 |
@@ -604,6 +662,8 @@ The choice to error on empty inputs in this illustrative instance is a profile c
 
 The Version 1.1 short-circuit addendum describes three candidate error-handling policies. A supporting profile may standardize these or define other deterministic behavior. The latest core requires explicit or inherited policies and does not establish strict as a universal default.
 
+Table: Candidate error policies
+
 | Candidate policy | Behavior |
 | :---- | :---- |
 | strict | Stop processing on the declared error condition; return the specified error outcome. Define error selection or evaluation order where this matters. |
@@ -626,6 +686,8 @@ Resolve the effective form, profile and overrides. Confirm the region partition,
 
 This consolidated draft preserves the November 2026 Draft 0.3 as the core baseline. The label Version 1.1 in an earlier conceptual file is a separate version sequence; it is not taken to supersede the later formal guidance. The following resolutions are editorial proposals for owner review, not evidence of formal approval.
 
+Table: Consolidation decisions
+
 | Topic | Consolidated interpretation |
 | :---- | :---- |
 | Minimum structure | Four declared forms, including Source-only. Detail may be empty. Earlier nonempty minimum and prohibition on omitting both derived regions are superseded. |
@@ -641,7 +703,7 @@ This consolidated draft preserves the November 2026 Draft 0.3 as the core baseli
 
 ### 15.2 Open specification items
 
-The earlier conceptual specification identified a semantic-type taxonomy, catalogue of standard profiles, and standard error-policy/error-code catalogue as not yet specified. These remain candidates for supporting specifications; the revised core deliberately leaves representation and domain-specific choices open. Additional owner decisions include a versioning and approval policy for the consolidated draft, a formal expression grammar and serialization contract if needed, and a conformance-test suite covering all four forms, empty inputs, cross-Field Global contracts, Total overrides, unit compatibility, and linked-array acyclicity. No new universal profile or serialization standard is claimed here.
+The earlier conceptual specification identified a semantic-type taxonomy, catalog of standard profiles, and standard error-policy/error-code catalog as not yet specified. These remain candidates for supporting specifications; the revised core deliberately leaves representation and domain-specific choices open. Additional owner decisions include a versioning and approval policy for the consolidated draft, a formal expression grammar and serialization contract if needed, and a conformance-test suite covering all four forms, empty inputs, cross-Field Global contracts, Total overrides, unit compatibility, and linked-array acyclicity. No new universal profile or serialization standard is claimed here.
 
 ### 15.3 Source register
 
@@ -649,11 +711,11 @@ Historical source titles are retained here. Original Drive documents and their a
 
 **November 2026 Guidance Draft 0.3 — Global/Total Clarified**
 
-Primary baseline for Sections 1–12: latest substantive revision, 1 November 2026\.
+Primary baseline for Sections 1–12: latest substantive revision, 2026-11-01.
 
 **October 2026 Guidance Draft 0.3 (DOCX)**
 
-Earlier Draft 0.3, 18 October 2026; retained through the revised baseline.
+Earlier Draft 0.3, 2026-10-18; retained through the revised baseline.
 
 **Conceptual Specification v0.2**
 
@@ -682,3 +744,13 @@ Historical formal guidance, declarations, and region semantics.
 ## 16 Conclusion
 
 SAF defines what an organized two-dimensional array means, not merely where its values are placed. Its structural, semantic and computational layers separate context, source, derivation and terminal result while permitting different array forms and platform representations. The core invariants, explicit contracts, declared execution policies and scoped validation together make the framework reproducible and extensible.
+
+## Revision history
+
+Table: Revision history
+
+| Version | Date | Type | Summary of Changes | Approver |
+| :--- | :--- | :--- | :--- | :--- |
+| `v0.4.0` (proposed) | `2026-12-15` | Pre-Release | Align draft metadata, references, table captions, unit and monetary display, and publication guidance with applicable Standards Design conventions. Preserve technical semantics. | Pending |
+| Consolidated working draft (unversioned) | `2026-12-15` | Pre-Release | Consolidate eight historical source documents using Draft 0.3 as baseline. | Pending |
+| Draft 0.3 (historical) | `2026-11-01` | Pre-Release | Clarify Global and Total derivation contracts; baseline of consolidation. | Not recorded in source |
