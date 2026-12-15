@@ -32,7 +32,7 @@ Conformance dates: G01/H01/H02 — 2027-03-05; G03 — 2027-03-07. These are ado
 ## Open work
 
 1. Owner direction accepted; ADR 0001 records single identity, existing-sign-ins policy, on-authorization merging, public visibility and draft v0.4.0. Verify actual access and credentials configuration, and review the current PR diff.
-2. Record accepted limited platform scope; establish role-appropriate Inspector qualification separately. Add the remaining risk label and confirm all three risk labels.
+2. ChatGPT (Web) and Codex (Cloud) have limited registrations. Check role coverage before expanding inspection scope. Confirm all three risk labels and add any missing label.
 3. Verify each exact PR head, complete owner review and merge through the active main ruleset. A separate named authorization is needed for each agent merge; the owner may merge directly. Track unresolved publication, licensing and brand decisions separately if applicable. Do not merge this proposal before review and applicable gates.
 4. Register the inspection cadence and baseline in Standards Design and complete the applicable G03 inspection workflow.
-5. Align SAF-CORE document control and editorial conventions in the separate tracked issue; do not change SAF semantics or infer formal version approval.
+5. Draft v0.4.0 includes the document-control updates and selected editorial changes recorded in the [changelog](../CHANGELOG.md). Complete the remaining editorial review and verify formal layout and export separately. Preserve SAF semantics and keep formal approval pending.
