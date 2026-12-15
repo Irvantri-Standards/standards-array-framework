@@ -8,7 +8,7 @@ SAF is a platform-neutral framework for organizing, interpreting, documenting, d
 
 Read [SAF-CORE — Consolidated Master Specification and Guidance](SAF-CORE.md).
 
-**Status:** Draft. Proposed version: `v0.4.0` (owner acceptance pending). Revision date: `2026-12-15`. Baseline: Draft 0.3 (`2026-11-01`). This is not an Approved baseline.
+**Status:** Draft. Version: `v0.4.0` (owner-accepted draft version). Revision date: `2026-12-15`. Baseline: Draft 0.3 (`2026-11-01`). This is not an Approved baseline.
 
 SAF follows applicable [Standards Design](https://github.com/Irvantri-Standards/standards-design) standards as an internal project specification. It does not enter the Standards Design Library Index as a normative library standard. Formal documents use [Standards Pageworks](https://github.com/Irvantri-Standards/standards-pageworks) and require separate layout and export verification.
 

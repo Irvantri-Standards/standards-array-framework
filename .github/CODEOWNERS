@@ -1,0 +1,5 @@
+# R2 paths; Repository Owner review under the single-identity policy (ADR 0001).
+/AGENTS.md @haryirfantri
+/.github/ @haryirfantri
+/docs/adr/ @haryirfantri
+/scripts/ @haryirfantri

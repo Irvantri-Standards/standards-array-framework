@@ -3,7 +3,7 @@
 **Consolidated Master Specification and Guidance**
 
 **Document code:** `SAF-CORE`  
-**Version:** `v0.4.0` (proposed draft iteration; owner acceptance pending)  
+**Version:** `v0.4.0` (owner-accepted draft iteration; not a formal release)  
 **Status:** Draft  
 **Revision date:** `2026-12-15`  
 **Publisher:** Irvantri Standards  
@@ -751,6 +751,6 @@ Table: Revision history
 
 | Version | Date | Type | Summary of Changes | Approver |
 | :--- | :--- | :--- | :--- | :--- |
-| `v0.4.0` (proposed) | `2026-12-15` | Pre-Release | Align draft metadata, references, table captions, unit and monetary display, and publication guidance with applicable Standards Design conventions. Preserve technical semantics. | Pending |
+| `v0.4.0` (draft) | `2026-12-15` | Pre-Release | Align draft metadata, references, table captions, unit and monetary display, and publication guidance with applicable Standards Design conventions. Preserve technical semantics. | Pending |
 | Consolidated working draft (unversioned) | `2026-12-15` | Pre-Release | Consolidate eight historical source documents using Draft 0.3 as baseline. | Pending |
 | Draft 0.3 (historical) | `2026-11-01` | Pre-Release | Clarify Global and Total derivation contracts; baseline of consolidation. | Not recorded in source |
