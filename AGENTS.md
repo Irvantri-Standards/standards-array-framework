@@ -49,6 +49,7 @@ Check command: `node --check scripts/verify.mjs && node scripts/verify.mjs`. The
 | Platform | Entry file | Capabilities / role | Why we use it | Last verified |
 | --- | --- | --- | --- | --- |
 | ChatGPT (Web) | AGENTS.md | Active, limited scope: READ:repo, CI:github-actions:read, EXEC:local, GH:issue — all direct, conditional; see conditions below | Repository and CI evidence gathering, synthetic check and assessment issue evidence | 2026-12-15 |
+| Codex (Cloud) | AGENTS.md | Active, limited scope: READ:repo, CI:github-actions:read — both direct, conditional; see separate conditions below | SAF inspection evidence retrieval only | 2026-12-15 |
 
 Assessment: [PA-SAF-20261215-001 report](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725651736), [corrected E-03](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725684822), [independent Codex review](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725766569), [Owner acceptance](https://github.com/Irvantri-Standards/standards-array-framework/issues/6#issuecomment-7725929143). Environment: assessed ChatGPT (Web), connected Owner session and SAF repository only; local synthetic command in assessed Linux/Node v22.16.0 sandbox. No independent shell trace; corrected E-03 accepted by Owner. No transfer of Standards Design assurance.
 
@@ -60,6 +61,15 @@ Assessment: [PA-SAF-20261215-001 report](https://github.com/Irvantri-Standards/s
 | GH:issue | direct / conditional | Authorized assessment comments and readback on Issue #6 only; E-04 |
 
 CAP-SAFE-01/02 are conditions, not operations; E-05 and independent scan of the assessed evidence snapshot. Accepted 2026-12-15; review due 2027-03-15 or sooner on a material runtime, harness, account, connection, integration, permission, repository or toolchain change, a failed operation or a request for expanded scope. On lapse, treat the affected operation as unverified. No broader issue operations, EDIT, GIT, GH:pr, dispatch, pinned-toolchain execution or production editing accepted. No merge, deployment, publication, settings, permission or credentials changes, or full G03 Inspector qualification authorized. Registration records Owner acceptance, not authority expansion.
+
+**Codex (Cloud) scope:** [PA-SAF-20261215-002 report](https://github.com/Irvantri-Standards/standards-array-framework/issues/9#issuecomment-7726110795), [independent review](https://github.com/Irvantri-Standards/standards-array-framework/issues/9#issuecomment-7726160356), [Owner acceptance](https://github.com/Irvantri-Standards/standards-array-framework/issues/9#issuecomment-7726172676). Environment: assessed Codex (Cloud) surface, connected account context and SAF repository only. No OS, shell or project execution assessed.
+
+| Operation | Mode / assurance | Scope / evidence |
+| --- | --- | --- |
+| READ:repo | direct / conditional | Public SAF text files at specified refs; E-01 |
+| CI:github-actions:read | direct / conditional | Existing SAF workflow results and job logs only; E-02 |
+
+CAP-SAFE-01/02 are conditions, not operations; E-03 and independent scan of published evidence snapshot. Accepted 2026-12-15; review due 2027-03-15 or earlier on material runtime, harness, account, connection, permission, integration, repository or toolchain changes, failure or request for expansion. On lapse, treat affected operation as unverified. No EXEC, EDIT, GIT write, general GH operations, CI dispatch, production changes, settings, permissions, merge, publication, cross-repository assurance or full Inspector qualification. Registration records Owner acceptance, not authority expansion.
 
 ### R2 paths
 
