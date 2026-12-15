@@ -1,0 +1,4 @@
+# Proposed R2 paths; confirm the Repository Owner before merging (ADR 0001).
+/AGENTS.md @haryirfantri
+/.github/ @haryirfantri
+/docs/adr/ @haryirfantri
