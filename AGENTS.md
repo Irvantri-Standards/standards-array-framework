@@ -43,7 +43,7 @@ Check command: `node --check scripts/verify.mjs && node scripts/verify.mjs`. The
 - **Agents may merge:** On authorization (ADR 0001); no separate named merge authorization recorded. Active H01 ruleset and separately recorded named authorization required.
 - **Agent identities:** None under the single-identity policy; Owner attests sole effective human write/Change Reviewer access; independent administrative verification remains unavailable.
 - **Visibility approach:** Public; owner changed visibility and reported publication review complete.
-- **Specification version:** Owner-accepted draft version `v0.4.0`; technical approval or formal release not implied.
+- **Specification version:** Owner-accepted draft version `v0.5.0`; technical approval or formal release not implied.
 - **Deploy / previews / rollback / live smoke:** N/A (no production deployment).
 
 ### Platforms
