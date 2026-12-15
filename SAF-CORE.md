@@ -3,7 +3,7 @@
 **Consolidated Master Specification and Guidance**
 
 **Document code:** `SAF-CORE`  
-**Version:** `v0.4.0` (owner-accepted draft iteration; not a formal release)  
+**Version:** `v0.5.0` (owner-accepted draft iteration; not a formal release)  
 **Status:** Draft  
 **Revision date:** `2026-12-15`  
 **Publisher:** Irvantri Standards  
@@ -11,7 +11,7 @@
 **Baseline:** Draft 0.3, revised `2026-11-01`  
 **Classification:** Internal project specification; not an Approved Standards Design library item.
 
-> Draft — v0.4.0 | Non-Binding Working Copy. Do not distribute as an Approved baseline.
+> Draft — v0.5.0 | Non-Binding Working Copy. Do not distribute as an Approved baseline.
 
 A member of Irvantri Group
 
@@ -318,7 +318,7 @@ The array-level Total contract MAY declare operation NONE, and an explicitly dec
 
 ### Aggregation and Other Operations
 
-Aggregation is one category of derivation. Operations include SUM, AVG, MIN, MAX, COUNT, MEDIAN, NONE, and other explicitly defined operations. NONE declares that no derived result is intended for the applicable position.
+Aggregation is one category of derivation. Operations include SUM, AVG, MIN, MAX, COUNT, MEDIAN, and other explicitly defined operations. NONE declares that no derived result is intended for a Global or Total position. NONE MAY be assigned to those positions as specified by their contracts; it MUST NOT be assigned to Yield.
 
 SAF does not infer an operation from storage type. A numeric Field may represent a quantity, rate, percentage, identifier, coordinate, or code. Every operation MUST be declared or inherited from a profile.
 
@@ -334,7 +334,7 @@ Platform neutrality means that SAF’s semantic model is independent of a partic
 
 ## 8 Yield
 
-Yield is the declared terminal result of a Full array. It is distinct from Global and Total and is not necessarily their sum. Every Full array declares a Yield Mode and a Yield Derivation, explicitly or through a profile.
+Yield is the declared terminal result of a Full array. It is distinct from Global and Total and is not necessarily their sum. Every Full array MUST declare an applicable Yield Derivation and Yield Mode, explicitly or through a profile. Operation NONE MUST NOT be assigned to Yield. Yield's resulting value state is governed by its declared derivation and execution policies. An empty, unavailable, or derivation-error result is not equivalent to declaring operation NONE.
 
 Table: Yield modes and inputs
 
@@ -451,7 +451,7 @@ When Global and Total provide two additive summaries of the same source contribu
 
 The check MUST identify which Global Field results and Detail-row Total results are compared, and how each selected set is reduced or transformed into its overall result. These selections and operations MUST be declared directly or supplied by a profile; the check MUST NOT assume that every Global result is additive or that not-applicable positions contribute a numerical value.
 
-This check applies when both derivation paths use the same eligible Nucleus cells, compatible units, equivalent transformations, and consistent policies for empty values and errors. Any overrides must preserve these conditions.
+This check applies when both derivation paths use the same eligible Nucleus cells, compatible units, equivalent transformations, and consistent policies for empty values and errors. A valid override that changes the contributions, transformations, or policies of either derivation path does not violate SAF solely because it makes additive cross-foot comparison inapplicable. Where the conditions for comparison remain satisfied, cross-foot consistency MUST be preserved.
 
 For example, if Global includes all records but Total excludes some records through an eligibility rule, the two paths summarize different contributions. Equality is therefore not required by this check.
 
@@ -684,7 +684,7 @@ Resolve the effective form, profile and overrides. Confirm the region partition,
 
 ### 15.1 Editorial resolution record
 
-This consolidated draft preserves the November 2026 Draft 0.3 as the core baseline. The label Version 1.1 in an earlier conceptual file is a separate version sequence; it is not taken to supersede the later formal guidance. The following resolutions are editorial proposals for owner review, not evidence of formal approval.
+This consolidated draft preserves the November 2026 Draft 0.3 as the core baseline. The label Version 1.1 in an earlier conceptual file is a separate version sequence; it is not taken to supersede the later formal guidance. The following table retains the earlier editorial resolutions for owner review and incorporates the [owner-accepted T01 and T02 draft decisions](https://github.com/Irvantri-Standards/standards-array-framework/issues/20#issuecomment-7726689885). These decisions do not constitute formal technical approval of the specification.
 
 Table: Consolidation decisions
 
@@ -694,8 +694,8 @@ Table: Consolidation decisions
 | Field identity | Stable unique identifiers resolve contracts. Human-readable labels should be distinct but may change. |
 | Global | Output is associated with a Field; inputs may include multiple declared Nucleus Fields. NONE is permitted. |
 | Total | One array-level row contract with explicit row overrides, including NONE. Inputs remain within the corresponding Detail row. |
-| Yield | Nucleus-wide, Global–Total, or Consolidation. Global–Total may read one or both derived regions. Default mode does not imply a default function. Earlier Direct/Cascaded/Consolidated terms are historical. |
-| Cross-foot and reconciliation | Compare declared compatible summaries of the same contributions where the relationship applies; do not sum unlike measures. |
+| Yield | Nucleus-wide, Global–Total, or Consolidation. Global–Total may read one or both derived regions. Default mode does not imply a default function. Every Full array requires an applicable Yield Derivation; NONE is prohibited for Yield (T01). Earlier Direct/Cascaded/Consolidated terms are historical. |
+| Cross-foot and reconciliation | Compare declared compatible summaries of the same contributions where the relationship applies; do not sum unlike measures. Valid overrides may make cross-foot comparison inapplicable; where comparison conditions still hold, agreement remains mandatory (T02). |
 | Empty values and errors | Explicit or inherited policies, including empty-input behavior. Earlier skip or strict defaults are not core defaults. |
 | Tolerance | Exact comparison by default; declared tolerance only for comparisons. No universal floating-point tolerance. |
 | Serialization | Core remains representation-neutral. JSON schema and spreadsheet formulas are informative supporting proposals. |
@@ -751,6 +751,7 @@ Table: Revision history
 
 | Version | Date | Type | Summary of Changes | Approver |
 | :--- | :--- | :--- | :--- | :--- |
+| `v0.5.0` (draft) | `2026-12-15` | Pre-Release | Resolve T01 (Yield NONE prohibited) and T02 (conditional cross-foot applicability for valid overrides). Preserve four forms, D1–D5, I1–I10, and worked examples. | Pending |
 | `v0.4.0` (draft) | `2026-12-15` | Pre-Release | Align draft metadata, references, table captions, unit and monetary display, and publication guidance with applicable Standards Design conventions. Preserve technical semantics. | Pending |
 | Consolidated working draft (unversioned) | `2026-12-15` | Pre-Release | Consolidate eight historical source documents using Draft 0.3 as baseline. | Pending |
 | Draft 0.3 (historical) | `2026-11-01` | Pre-Release | Clarify Global and Total derivation contracts; baseline of consolidation. | Not recorded in source |
