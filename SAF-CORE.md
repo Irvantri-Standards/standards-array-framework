@@ -703,7 +703,7 @@ Table: Consolidation decisions
 
 ### 15.2 Open specification items
 
-The earlier conceptual specification identified a semantic-type taxonomy, catalog of standard profiles, and standard error-policy/error-code catalog as not yet specified. These remain candidates for supporting specifications; the revised core deliberately leaves representation and domain-specific choices open. Additional owner decisions include a versioning and approval policy for the consolidated draft, a formal expression grammar and serialization contract if needed, and a conformance-test suite covering all four forms, empty inputs, cross-Field Global contracts, Total overrides, unit compatibility, and linked-array acyclicity. No new universal profile or serialization standard is claimed here.
+The earlier conceptual specification identified a semantic-type taxonomy, catalog of standard profiles, and standard error-policy/error-code catalog as not yet specified. These remain candidates for supporting specifications; the revised core deliberately leaves representation and domain-specific choices open. Additional owner decisions include a versioning and approval policy for the consolidated draft, a formal expression grammar and serialization contract if needed, and a conformance-test suite covering all four forms, empty inputs, cross-Field Global contracts, Total overrides, unit compatibility, and linked-array acyclicity. The separate [conformance-test catalog](docs/conformance-test-catalog.md) contains 50 informative candidate cases for v0.5.0 Draft. It does not establish an executed conformance suite or formal approval. No new universal profile or serialization standard is claimed here.
 
 ### 15.3 Source register
 

@@ -12,7 +12,7 @@ Read [SAF-CORE — Consolidated Master Specification and Guidance](SAF-CORE.md).
 
 SAF follows applicable [Standards Design](https://github.com/Irvantri-Standards/standards-design) standards as an internal project specification. It does not enter the Standards Design Library Index as a normative library standard. Formal documents use [Standards Pageworks](https://github.com/Irvantri-Standards/standards-pageworks) and require separate layout and export verification.
 
-The master specification includes the structural model, four array forms, notation, derivation contracts, Yield modes, value semantics, profiles, validation invariants, worked examples, implementation guidance, editorial decisions and open specification items.
+The master specification includes the structural model, four array forms, notation, derivation contracts, Yield modes, value semantics, profiles, validation invariants, worked examples, implementation guidance, editorial decisions and open specification items. The separate [conformance-test catalog](docs/conformance-test-catalog.md) contains 50 informative candidate cases for v0.5.0 Draft; it is not an executed or Approved test suite.
 
 ## Development
 
