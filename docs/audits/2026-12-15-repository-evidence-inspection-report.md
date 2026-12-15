@@ -6,14 +6,14 @@ activity: Inspection
 subject_type: Repository
 subject_profile: repository
 date: "2026-12-15"
-status: Open
+status: Closed
 inspected_ref: "4cbd32429b2863f55911de0ceb954c37db18190f"
 inspector: Codex (Cloud)
 inspection_reviewer: Repository Owner
 approver: Repository Owner
 cadence: Annually
 next_review: "2027-12-15"
-release_recommendation: Proceed with conditions
+release_recommendation: Proceed
 draft_pilot: false
 ---
 
@@ -26,7 +26,7 @@ draft_pilot: false
 | Inspection ID and activity | SAF-INSP-20261215-01 · Inspection |
 | Subject profile and type | Repository-backed · Repository |
 | Subjects | [SAF main at 4cbd32429b2863f55911de0ceb954c37db18190f](https://github.com/Irvantri-Standards/standards-array-framework/tree/4cbd32429b2863f55911de0ceb954c37db18190f), including SAF-CORE draft v0.4.0 and the associated existing CI run |
-| Date and status | 2026-12-15 · Open |
+| Date and status | 2026-12-15 · Closed (limited scope) |
 | Inspector | Codex (Cloud), limited to SAF text and existing CI evidence |
 | Inspection Reviewer and Approver | Repository Owner in both roles, per the [scope and review record](https://github.com/Irvantri-Standards/standards-array-framework/issues/5#issuecomment-7726299137) |
 | Cadence and next review | Annual, 2027-12-15 proposed subject to baseline acceptance |
@@ -34,7 +34,7 @@ draft_pilot: false
 | Scope in | Governance and adoption records, document inventory and version markings, workflow source and existing verification results |
 | Scope out | Technical semantics, full editorial and rendered review, access and credentials, live settings, local execution, publication and central records |
 
-The Owner approved the two observations and the limited recommendation. [Issue #5](https://github.com/Irvantri-Standards/standards-array-framework/issues/5) remains open. This record does not establish the first conforming baseline or start the central cadence.
+The Owner approved the two observations and the initial limited recommendation, then [confirmed objective closure on 2026-12-15](https://github.com/Irvantri-Standards/standards-array-framework/issues/5#issuecomment-7726433388). [Issue #5](https://github.com/Irvantri-Standards/standards-array-framework/issues/5) remains open. This record does not establish the first conforming baseline or start the central cadence.
 
 ## 2. Method
 
@@ -53,7 +53,7 @@ The sampled execution was the existing main push, [run 49481525628](https://gith
 
 ## 4. Summary
 
-**Proceed with conditions** for the inspected scope. Two open Advisory observations remain. No blocking condition was identified in this sample. No release or publication was approved.
+**Proceed** for the inspected scope only (initial recommendation: Proceed with conditions). Both Advisory observations are closed after the Owner confirmed objective remediation evidence; zero findings remain open in this inspection. The summary counts below retain the two historical observations. No blocking condition was identified in this sample. No release, publication, or first conforming baseline was approved.
 
 | Blocking | Required | Advisory | General | Non-conformities | Observations |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -69,8 +69,8 @@ No full finding records were required. Both entries are informative Advisory Obs
 
 | Finding ID | Affected item | Defect class | Evidence grade | Assigned owner | Due date | Status | Summary |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| SAF-INSP-20261215-F01 | [Open work, item 2](https://github.com/Irvantri-Standards/standards-array-framework/blob/4cbd32429b2863f55911de0ceb954c37db18190f/docs/standards-conformance.md#L35) | General | Judgment | Repository Owner | 2027-01-14 | Open | The checklist still asks for registration. Distinguish the two completed limited registrations from further role and risk-label checks. |
-| SAF-INSP-20261215-F02 | [Open work, item 5](https://github.com/Irvantri-Standards/standards-array-framework/blob/4cbd32429b2863f55911de0ceb954c37db18190f/docs/standards-conformance.md#L38) | General | Judgment | Repository Owner | 2027-01-14 | Open | Identify the document-control and selected editorial updates already in draft v0.4.0 while retaining outstanding review, export and formal approval work. |
+| SAF-INSP-20261215-F01 | [Open work, item 2](https://github.com/Irvantri-Standards/standards-array-framework/blob/4cbd32429b2863f55911de0ceb954c37db18190f/docs/standards-conformance.md#L35) | General | Judgment | Repository Owner | 2027-01-14 | Closed | The checklist still asks for registration. Distinguish the two completed limited registrations from further role and risk-label checks. |
+| SAF-INSP-20261215-F02 | [Open work, item 5](https://github.com/Irvantri-Standards/standards-array-framework/blob/4cbd32429b2863f55911de0ceb954c37db18190f/docs/standards-conformance.md#L38) | General | Judgment | Repository Owner | 2027-01-14 | Closed | Identify the document-control and selected editorial updates already in draft v0.4.0 while retaining outstanding review, export and formal approval work. |
 
 ## 6. Protected & Finalized Areas
 
@@ -88,11 +88,11 @@ F01 and F02 require editorial judgment about the meaning of free text. No determ
 
 | Finding | Status | Closed on | Closure evidence | Confirmed by |
 | --- | --- | --- | --- | --- |
-| F01 | Open | — | — | — |
-| F02 | Open | — | — | — |
+| F01 | Closed | 2026-12-15 | [Checklist item 2](https://github.com/Irvantri-Standards/standards-array-framework/blob/aab09a75ae77f0cc818d6a39101638423757f74b/docs/standards-conformance.md#L35) acknowledges both registrations and retains role and label checks; [CI run 49482737338](https://github.com/Irvantri-Standards/standards-array-framework/actions/runs/49482737338), job 152329988382, passed 11/11 negative fixtures. | [Repository Owner](https://github.com/Irvantri-Standards/standards-array-framework/issues/5#issuecomment-7726433388) |
+| F02 | Closed | 2026-12-15 | [Checklist item 5](https://github.com/Irvantri-Standards/standards-array-framework/blob/aab09a75ae77f0cc818d6a39101638423757f74b/docs/standards-conformance.md#L38) distinguishes completed draft work and pending editorial, layout/export and approval checks; [CI run 49482737338](https://github.com/Irvantri-Standards/standards-array-framework/actions/runs/49482737338), job 152329988382, passed 11/11 negative fixtures. | [Repository Owner](https://github.com/Irvantri-Standards/standards-array-framework/issues/5#issuecomment-7726433388) |
 
-The documentation Author cannot confirm closure of its own changes. The Inspection Reviewer or Approver must record objective evidence under Section 7.
+The Repository Owner, acting as Inspection Reviewer and Approver, confirmed the objective evidence under Section 7. PR #13 merged at `067384fbfaab8218a48a276143b99a4d013c5e75`; closure evidence was verified at `aab09a75ae77f0cc818d6a39101638423757f74b`. Explicit pre-merge confirmation of the two removed lines was not visible on PR #13. The Author did not confirm closure independently.
 
 ## 10. Review Date
 
-Review the observations by 2027-01-14. The proposed annual review is 2027-12-15. Recalculate it from the actual qualifying baseline if that date differs. Central registration requires separate review after baseline acceptance.
+Both observations closed on 2026-12-15, before the original 2027-01-14 due date. The proposed annual review is 2027-12-15. Recalculate it from the actual qualifying baseline if that date differs. Central registration requires separate review after baseline acceptance.
