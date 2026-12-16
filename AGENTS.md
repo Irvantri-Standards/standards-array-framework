@@ -20,6 +20,7 @@ Read the issue, pull request, any handoff, and linked decision records. Inspect 
 | Stop before unsupported or unauthorized operations; preserve a recoverable checkpoint. | G01 §5.2.16; H02 §5.8. | review |
 | Never silently change settings, credentials, dependencies, semantics or unrelated content. | H02; SAF specification integrity. | review |
 | Verify capability in the current repository and scope; never treat a preflight as accepted assurance. | G01 §5.2.8–5.2.15. | review |
+| For proposed consolidated assessments, reuse only current, applicable evidence by reference; preserve local decisions, restrictions, verification dates, and blocked or pending outcomes. Check dependencies, revocations, and expiry before formal reliance. Consolidation is not yet active for SAF; see [migration readiness](docs/standards-conformance.md#g01-v420-migration-readiness-2026-12-16). | G01 §5.2.17–5.2.21; evidence is not authority. | review |
 | A PR adding a platform-table row states whether the credentials approach still holds; if changed, include the new accepted ADR. | H02 §5.2.6; preserve the accepted credentials decision. | review |
 | Before each CI workflow or R2-path push after reading Untrusted Input, obtain specific Owner confirmation in a comment on the implementing issue or PR. State Untrusted Input status per pushing session or push in the PR, link its pre-push confirmation if read, and treat unknown status as read. Stop before pushing if required confirmation is missing or scope changes. | H02 §5.4.2–5.4.3; prevent unapproved sensitive changes. | review |
 | Record decisions using ADRs. Record self-re-review, failures and Done / Not done and why / Next. | G01 §5.5, §5.7. | review; Verify Check |
@@ -97,7 +98,7 @@ Existing sign-ins policy (ADR 0001); [Owner attestation](https://github.com/Irva
 
 | Field | Value |
 | --- | --- |
-| Standards and versions targeted | G01 v4.1.0; G03 v1.1.0; H01 v2.0.0; H02 v2.0.0 — adoption in progress, not verified as conforming |
+| Standards and versions targeted | G01 v4.2.0; G03 v1.1.0; H01 v2.0.0; H02 v2.0.0 — adoption in progress, not verified as conforming |
 | Deployed-app clauses | G02 v2.0.0 in full; G01 §5.3.4 and deployed-app portion of §5.8.4; H01 E2E and production clauses; H02 §5.4.4 — N/A because no production deployment |
 | Inspection cadence | Annually (G03 default); central registration and baseline inspection pending |
 | Active waivers | None identified; none granted by this proposal |
