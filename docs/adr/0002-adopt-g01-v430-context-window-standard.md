@@ -1,0 +1,9 @@
+# 0002. Adopt G01 v4.3.0 context window utilization standard
+
+- **Status:** Accepted
+- **Date:** 2026-12-16
+- **Amends:** [0001](0001-adopt-standards-design.md) by advancing the targeted `G01` edition to `v4.3.0` and adopting standardized context window utilization (`G01 §5.10`, `G01-C13`).
+- **Decision:** Adopt Standards Design `G01 (v4.3.0)` (`§5.10` and `G01-C13`), pinned to [the upstream release commit](https://github.com/Irvantri-Standards/standards-design/commit/72e35ee87dcbcd278774b46dc7c75302e6fec3e7) (`REC-A04-084`). Every SAF session utilizes the full context window permitted by the active platform, model, and reasoning level with no sub-ceiling cap (`§5.10.2`), compacts or starts a fresh session only at completion boundaries with a `90%` manual Checkpoint stop trigger (`§5.10.3`), re-verifies live state after compaction, and preserves `H02 §5.4.2` Untrusted Input and `H02 §5.8.3` Owner Authorization session boundaries (`§5.10.4`). Existing `G01 (v4.2.0)` consolidated-ledger pin (`9ca52edee1147618830b5d310500cf6ac70ece4e`, `REC-A04-083`) and all local SAF restrictions remain unchanged.
+- **Rationale:** SAF `AGENTS.md` previously omitted `G01 §5.10` guidance. Adopting `G01 (v4.3.0)` aligns SAF with all Irvantri Standards repositories and prevents mid-task context loss or accidental carryover of Untrusted Input taint across compaction boundaries.
+- **Consequence:** `AGENTS.md` adds the `G01 §5.10` rule row to Section 2 and advances targeted `G01` to `v4.3.0` (keeping `AGENTS.md <= 150` lines); `docs/standards-conformance.md` updates its `G01` and `PUB-05` version references. Full SAF conformance verification and Inspector qualification remain open and unchanged.
+- **Tracking:** [SAF #37](https://github.com/Irvantri-Standards/standards-array-framework/issues/37) and [Standards Design #271](https://github.com/Irvantri-Standards/standards-design/issues/271).
