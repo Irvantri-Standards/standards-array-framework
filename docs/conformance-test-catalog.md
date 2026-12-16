@@ -2,7 +2,7 @@
 
 **Status:** Informative candidate test catalog; not an executable suite or Approved specification.  
 **Date:** 2026-12-15  
-**Subject:** [SAF-CORE v0.4.0](https://github.com/Irvantri-Standards/standards-array-framework/blob/a9c00ac1f54594fd074a3e36c5e2c38453d5a8f4/SAF-CORE.md), plus Owner-approved T01/T02 proposed for draft v0.5.0 ([decision](https://github.com/Irvantri-Standards/standards-array-framework/issues/20#issuecomment-7726689885); [implementation issue](https://github.com/Irvantri-Standards/standards-array-framework/issues/21)). Cases marked v0.5 are contingent on that revision landing. All other cases are derived from the v0.4.0 core.
+**Subject:** [SAF-CORE v0.5.0 Draft](https://github.com/Irvantri-Standards/standards-array-framework/blob/533d46c9a8560d3a55a18ef507b316c429ff995b/SAF-CORE.md), merged through PR #24. T01 and T02 are current draft requirements ([owner decision](https://github.com/Irvantri-Standards/standards-array-framework/issues/20#issuecomment-7726689885)); neither this draft nor the catalog is an Approved baseline. The catalog retains the 50 original case IDs.
 
 ## 1. Purpose and execution rules
 
@@ -57,13 +57,13 @@ The following choices are **test-fixture declarations only**, not SAF defaults:
 | SAF-Y02 | §8 | Q Full: Global–Total selects and sums Global x and y only; repeat using Total only | Each gives 14; use of both directional regions not required. |
 | SAF-Y03 | §8 | Q Full: Consolidation compares selected Global sum 6 + 8 with Total sum 5 + 9, exact tolerance, agreed amount on match, derivation error on mismatch | 14 items on match; simulated erroneous Total result 10 instead of 9 yields specified mismatch error. |
 | SAF-Y04 | §8 | Full array has no Yield operation and no profile supplies one | REJECT missing derivation even if mode is given. |
-| SAF-Y05 | §8, proposed v0.5 T01 | Full array declares Yield operation NONE | REJECT under proposed v0.5; v0.4 ambiguity recorded in #20. |
-| SAF-Y06 | §4, §7–9, proposed v0.5 T01 | Full with zero Detail rows, explicit Nucleus-wide SUM and unavailable empty-input result | Yield remains structurally present; unavailable result does not imply operation NONE. |
+| SAF-Y05 | §8, v0.5.0 T01 | Full array declares Yield operation NONE | REJECT under v0.5.0; historical v0.4.0 ambiguity resolved in #20. |
+| SAF-Y06 | §4, §7–9, v0.5.0 T01 | Full with zero Detail rows, explicit Nucleus-wide SUM and unavailable empty-input result | Yield remains structurally present; unavailable result does not imply operation NONE. |
 | SAF-C01 | §10 | Q additive Global and Total with equivalent declared contributions, units and policies | Both directional sums 14; cross-foot comparison required and passes. |
 | SAF-C02 | §9–10 | Same declared equivalent contributions as C01 but candidate Total results 5 and 10 | Cross-foot validation fails; 15 differs from 14 under exact comparison. |
 | SAF-C03 | §9–10 | Compare 14.000 and 14.004 items under absolute tolerance 0.005 items; repeat with 14.006 | First passes, second fails; stored values unchanged. These are comparison inputs, not rounded outputs. |
-| SAF-C04 | §10, proposed v0.5 T02 | D05 row override; or row 2 excludes y while Global includes all; both overrides valid and declared | Additive cross-foot NOT APPLICABLE to unequal contributions/transformations. Valid override not rejected solely for this reason under v0.5. |
-| SAF-C05 | §10, proposed v0.5 T02 | Q row override still uses equivalent x+y contribution and policies | Comparison remains required; 14 vs 14 passes. |
+| SAF-C04 | §10, v0.5.0 T02 | D05 row override; or row 2 excludes y while Global includes all; both overrides valid and declared | Additive cross-foot NOT APPLICABLE to unequal contributions/transformations. Valid override not rejected solely for this reason under v0.5.0. |
+| SAF-C05 | §10, v0.5.0 T02 | Q row override still uses equivalent x+y contribution and policies | Comparison remains required; 14 vs 14 passes. |
 | SAF-C06 | §8–10, §12 | Invoice Global quantity items and Total USD; no compatible transformation declared | Additive cross-foot NOT APPLICABLE; a declared arithmetic sum or comparison combining incompatible units without conversion is rejected. |
 | SAF-C07 | §8, §9 | Consolidation supplies neither agreement/mismatch result policy nor defined profile | REJECT incomplete declaration. |
 
@@ -97,10 +97,10 @@ The following choices are **test-fixture declarations only**, not SAF defaults:
 
 ## 7. Results record and limits
 
-For each run or human review, record case ID, exact core edition and commit, declaration/fixture, effective profile and overrides, implementation/runtime version if applicable, actual result, expected result, verdict, evidence and reviewer. Distinguish structural validation from metadata, dependency, calculation and host-specific checks. Record negative cases as passed only when the expected rejection is observed. For v0.5 cases, pin the actual merged core before execution; do not mark them as v0.4 requirements.
+For each run or human review, record case ID, exact core edition and commit, declaration/fixture, effective profile and overrides, implementation/runtime version if applicable, actual result, expected result, verdict, evidence and reviewer. Distinguish structural validation from metadata, dependency, calculation and host-specific checks. Record negative cases as passed only when the expected rejection is observed. Pin the exact merged v0.5.0 core commit above when executing these cases. T01/T02 are current draft requirements; do not treat them as historical v0.4.0 requirements.
 
 | Case ID | Core ref | Implementation / method | Expected | Actual | Verdict | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
 | Example record | Exact commit | Not run | See case | Not observed | NOT RUN | — |
 
-The catalog itself has not been executed against a conforming implementation. The earlier [preliminary verification](https://github.com/Irvantri-Standards/standards-array-framework/issues/20) recalculated literal geometry and worked examples and parsed JSON, but did not exercise a SAF validator, Excel runtime or implementation. The repository CI checks documentation and static policy, not these semantic cases. The catalog needs qualified technical review and future host-independent fixture representation before being used as a formal acceptance gate.
+The catalog itself has not been executed against a conforming implementation. The earlier [preliminary verification](https://github.com/Irvantri-Standards/standards-array-framework/issues/20) recalculated literal geometry and worked examples and parsed JSON, but did not exercise a SAF validator, Excel runtime or implementation. The repository CI checks documentation and static policy, not these semantic cases. The catalog needs qualified technical review and executable, host-independent fixture coverage before being used as a formal acceptance gate. The separate [reference harness issue](https://github.com/Irvantri-Standards/standards-array-framework/issues/26) tracks this work; no harness result or formal approval is claimed.
