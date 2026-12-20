@@ -1,0 +1,13 @@
+{
+  "source_commit": "99cf746eb72b3c6fac48ef03c88f555d5528a11f",
+  "policy_version": 1,
+  "findings": [
+    {
+      "bytes": 28618,
+      "lines": 705,
+      "path": "scripts/saf-reference.mjs",
+      "role": "source",
+      "severity": "review"
+    }
+  ]
+}
