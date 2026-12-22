@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "repository": "irvantri-standards/standards-array-framework",
+  "checkerRevision": "0000000000000000000000000000000000000000",
+  "policyRevision": "0000000000000000000000000000000000000000",
+  "policyVersion": "pilot-v1",
+  "expectedMode": "report-only",
+  "environments": [
+    {
+      "id": "ubuntu-node22",
+      "os": "ubuntu-24.04",
+      "runtime": "node22",
+      "host": "none",
+      "runner": "github-hosted"
+    }
+  ],
+  "operations": [
+    {
+      "id": "verify",
+      "environment": "ubuntu-node22",
+      "capability": "repository-read",
+      "optional": false,
+      "acceptance": "Every tracked path is scanned or excluded with a reason."
+    }
+  ],
+  "paths": [
+    {
+      "pattern": "SAF-CORE.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "README.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "AGENTS.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "CHANGELOG.md",
+      "operation": "verify",
+      "kind": "history",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/adr/",
+      "operation": "verify",
+      "kind": "history",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/adr/README.md",
+      "operation": "verify",
+      "kind": "content",
+      "decision": "D1"
+    },
+    {
+      "pattern": "docs/audits/",
+      "operation": "verify",
+      "kind": "history",
+      "decision": "D1"
+    },
+    {
+      "pattern": ".github/workflows/",
+      "operation": "verify",
+      "kind": "ci",
+      "decision": "D1"
+    },
+    {
+      "pattern": "scripts/saf-reference.test.mjs",
+      "operation": "verify",
+      "kind": "test",
+      "decision": "D1"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "operation": "verify",
+      "boundary": "repository",
+      "rationale": "No platform dependency is declared for these paths; they are scanned as shared.",
+      "alternative": "Declare an adapter with contract tests.",
+      "authority": "issue-48",
+      "disposition": "isolated"
+    }
+  ],
+  "adapters": [],
+  "waiverRefs": []
+}
