@@ -1,11 +1,12 @@
 // Dependency-free verification of tracked documentation and baseline policy.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { runNeutralityTests } from './neutrality.test.mjs';
 function verify(f){
   const errors=[]; const has=p=>Object.prototype.hasOwnProperty.call(f,p)||Object.keys(f).some(k=>k.startsWith(p.replace(/\/$/,"")+"/"));
-  const clean=s=>s.replace(/<!--[\s\S]*?-->/g,"").replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*$/gm,"");
+  const clean=s=>s.replace(/<!--[\s\S]*?-->/g,"").replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*\r?$/gm,"");
   const normalize=(p)=>{let a=[];for(const t of p.split("/")){if(t===".." ){if(!a.length)return null;a.pop()}else if(t&&t!==".")a.push(t)}return a.join("/")};
-  const anchors=s=>{const a=new Set(), counts={};for(const l of clean(s).split("\n")){const h=l.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);if(h){let x=h[1].toLowerCase().replace(/[`*_]/g,"").replace(/[^\p{L}\p{N}\- ]/gu,"").replace(/ /g,"-");let n=counts[x]||0;counts[x]=n+1;a.add(n?x+"-"+n:x)}for(const m of l.matchAll(/\{#([-\w]+)\}|<a\s+(?:name|id)=["']([^"']+)["']/g))a.add(m[1]||m[2])}return a};
+  const anchors=s=>{const a=new Set(), counts={};for(const l of clean(s).split(/\r?\n/)){const h=l.match(/^#{1,6}\s+(.+?)\s*#*\s*$/);if(h){let x=h[1].toLowerCase().replace(/[`*_]/g,"").replace(/[^\p{L}\p{N}\- ]/gu,"").replace(/ /g,"-");let n=counts[x]||0;counts[x]=n+1;a.add(n?x+"-"+n:x)}for(const m of l.matchAll(/\{#([-\w]+)\}|<a\s+(?:name|id)=["']([^"']+)["']/g))a.add(m[1]||m[2])}return a};
   const docs=Object.entries(f).filter(([p])=>/\.md$/i.test(p));
   for(const [p,s] of docs){
     const doc=clean(s).replace(/`[^`\n]+`/g,"");
@@ -44,8 +45,33 @@ function selfTests(f){
   ];
   return tests.filter(([_,patch,needle])=>!verify({...f,...patch}).some(e=>e.includes(needle))).map(([name])=>name);
 }
-const paths=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+function listTrackedFiles(){
+  try{
+    return execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
+  }catch(err){
+    if(err&&err.code==='ENOENT'){
+      console.error('Missing required runtime: git is not available on PATH. Install Git and retry.');
+      process.exit(1);
+    }
+    throw err;
+  }
+}
+const paths=listTrackedFiles();
 const files=Object.fromEntries(paths.map(p=>[p,readFileSync(p,'utf8')]));
 const errors=verify(files);
 const failures=selfTests(files);
-if(errors.length||failures.length){console.error([...errors,...failures.map(x=>'Negative fixture failed: '+x)].join('\n'));process.exitCode=1}else{console.log('Documentation and static policy checks passed; all 12 negative fixtures detected their intended defect.');}
+if(errors.length||failures.length){
+  console.error([...errors,...failures.map(x=>'Negative fixture failed: '+x)].join('\n'));
+  process.exitCode=1;
+}else{
+  console.log('Documentation and static policy checks passed; all 12 negative fixtures detected their intended defect.');
+  if(process.env.SAF_VERIFY_INNER!=='1'){
+    const neutralityFailures=runNeutralityTests(paths);
+    if(neutralityFailures.length){
+      console.error(neutralityFailures.map(x=>'Neutrality check failed: '+x).join('\n'));
+      process.exitCode=1;
+    }else{
+      console.log('Neutrality paired checks passed (4/4 pairs: relocated-spaces, git-runtime, example-removal, crlf-lf).');
+    }
+  }
+}

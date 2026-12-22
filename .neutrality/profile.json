@@ -83,6 +83,12 @@
       "operation": "verify",
       "kind": "test",
       "decision": "D1"
+    },
+    {
+      "pattern": "scripts/neutrality.test.mjs",
+      "operation": "verify",
+      "kind": "test",
+      "decision": "D1"
     }
   ],
   "decisions": [
