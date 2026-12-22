@@ -92,6 +92,7 @@ CAP-SAFE-01/02 are conditions, not operations; E-03 and independent scan of publ
 - .github/
 - docs/adr/
 - scripts/
+- .neutrality/
 
 Dependencies, CI, authentication, storage, parsing, security and deployment changes also classify as R2 under G01 §5.3.2 if introduced.
 
@@ -107,6 +108,8 @@ Existing sign-ins policy (ADR 0001); [Owner attestation](https://github.com/Irva
 | Node.js | GitHub-hosted Ubuntu runner | Runner-provided runtime; no package installation | Run dependency-free checks |
 | `verification-before-completion` (`v7.0.2`, MIT) | https://github.com/obra/superpowers, vendored in `.agents/skills/verification-before-completion/` | `22f0b463e7a5e579904dd6211a520321035526f7` (`sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3`) | Pre-completion command evidence (no bundled scripts or hooks) |
 | mattpocock skills (6, MIT) | https://github.com/mattpocock/skills | `72188b29f453b07d5759c56e303e1542cb1cea92` | `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents` |
+| actions/setup-node | https://github.com/actions/setup-node | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (v7) | Node 22 for the report-only `neutrality` job (#48) |
+| actions/upload-artifact | https://github.com/actions/upload-artifact | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (v7) | Keep the neutrality report |
 
 ### Conformance
 
