@@ -29,6 +29,7 @@ Read the issue, pull request, any handoff, and linked decision records. Inspect 
 | Scope sessions to one issue or coherent chain; maximize the full permissible context window with no sub-ceiling cap. Compact or start a fresh session only at completion boundaries—never mid-edit; stop at a Checkpoint at 90% of the permissible window (or before the platform limit). After compaction, re-read instructions and affected files and re-verify live Git/GitHub state; compaction never clears H02 §5.4.2 Untrusted Input status or substitutes for a live H02 §5.8.3 Owner Authorization. Delegate heavy reading to subagents where permitted. | G01 §5.10 (ADR 0002); prevent mid-task state loss and preserve H02 boundaries. | review |
 | Keep SAF core semantics distinct from informative implementation material. | SAF-CORE; avoid accidental normative changes. | review |
 | AGENTS line and character limits, repository links, ADR index, CODEOWNERS paths, workflow pin and read-only settings in source, and dependency-free baseline are checked. | G01 §5.8.9 and H01 §5.4, §5.7; mechanically detect drift. | Static Policy Gate / documentation checks (`scripts/verify.mjs`) |
+| Never auto-invoke global `superpowers` workflow skills (`using-superpowers`, `brainstorming`, `writing-plans`, `finishing-a-development-branch`, etc.); use only vendored `verification-before-completion` by default, and any other `superpowers` skill only when the Owner explicitly names it | Prevents competing hooks and workflows from overriding G01, G03, and H02 | Review |
 
 ## 3. Verification
 
@@ -86,6 +87,8 @@ CAP-SAFE-01/02 are conditions, not operations; E-03 and independent scan of publ
 ### R2 paths
 
 - AGENTS.md
+- .agents/
+- .claude/
 - .github/
 - docs/adr/
 - scripts/
@@ -102,6 +105,8 @@ Existing sign-ins policy (ADR 0001); [Owner attestation](https://github.com/Irva
 | --- | --- | --- | --- |
 | actions/checkout | https://github.com/actions/checkout | `3d3c42e5aac5ba805825da76410c181273ba90b1` (v7; pin from Standards Design verify-full workflow) | Read-only checkout for Verify Check |
 | Node.js | GitHub-hosted Ubuntu runner | Runner-provided runtime; no package installation | Run dependency-free checks |
+| `verification-before-completion` (`v7.0.2`, MIT) | https://github.com/obra/superpowers, vendored in `.agents/skills/verification-before-completion/` | `22f0b463e7a5e579904dd6211a520321035526f7` (`sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3`) | Pre-completion command evidence (no bundled scripts or hooks) |
+| mattpocock skills (6, MIT) | https://github.com/mattpocock/skills | `72188b29f453b07d5759c56e303e1542cb1cea92` | `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents` |
 
 ### Conformance
 
