@@ -1,6 +1,6 @@
 # 0001. Adopt Standards Design for SAF
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by 0005
 - **Date:** 2026-12-15
 - **Decision:** Implement applicable Standards Design standards as a project specification consumer. Adopt the documentation-only repository profile, single-identity model, existing sign-ins as the credentials policy, `Agents may merge: on authorization`, public visibility, and draft version `v0.4.0`. Adopt annual inspection cadence subject to G03 registration. The owner approved the governance direction on 2026-12-15 and reports completing the publication and access checklist. GitHub confirms public visibility. This decision does not authorize any individual merge or approve the technical specification for formal release.
 - **Rationale:** A01 §2.2 excludes project specifications and domain schemas from Standards Design's register; A01 §5.1.4 places them below applicable approved standards. G01/H01/H02 apply to agent-authored repositories. SAF has no production deployment, so G02 is N/A. The initial and migration commits exist on main; the existing Standards Design platform assessment does not transfer to SAF. Under H02 §5.2.5, the existing-sign-ins approach trades convenience for wider exposure: a leaked credential reaches every repository the signed-in account can reach and does not expire; secret scanning, push protection, and the main ruleset remain the controls.

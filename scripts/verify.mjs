@@ -13,7 +13,7 @@ function verify(f){
     for(const m of doc.matchAll(/^\s{0,3}\[[^\]\n]+\]:\s*<?([^>\s]+)>?/gm))dests.push(m[1]);
     for(const dest of dests){if(/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(dest))continue;let [path,fragment]=dest.split("#",2);try{path=decodeURIComponent(path);if(fragment)fragment=decodeURIComponent(fragment)}catch{errors.push(`${p}: malformed link ${dest}`);continue}const target=path?normalize((path.startsWith("/")?"":p.includes("/")?p.slice(0,p.lastIndexOf("/")+1):"")+path):p;if(target===null||(target&&!has(target))){errors.push(`${p}: broken relative link ${dest}`);continue}if(fragment&&target&&f[target]&&/\.md$/i.test(target)&&!anchors(f[target]).has(fragment))errors.push(`${p}: missing anchor ${dest}`)}
   }
-  const a=f["AGENTS.md"]||"";if(!a)errors.push("AGENTS.md missing");if(a.trimEnd().split("\n").length>150)errors.push("AGENTS.md exceeds 150 lines");
+  const a=f["AGENTS.md"]||"";if(!a)errors.push("AGENTS.md missing");if(a.trimEnd().split("\n").length>150)errors.push("AGENTS.md exceeds 150 lines");if(a.length>24000)errors.push("AGENTS.md exceeds 24000 characters");
   for(const p of ["AGENTS.md","ARCHITECTURE.md","CLAUDE.md","GEMINI.md"]){if(!f[p])continue;for(const m of clean(f[p]).matchAll(/`([^`\n]+)`/g)){const q=m[1];if(/^[\w.-]+(?:\/[\w.-]+)*\/?$/.test(q)&&(/\/|\.md$|\.mjs$|\.ya?ml$|\.json$/i.test(q))&&!has(q))errors.push(`${p}: missing quoted path ${q}`)}}
   for(const m of a.matchAll(/(?:AGENTS\.md\s+§|(?:its own|this file)[^\n]*?§)\s*(\d+(?:\.\d+)*)/g)){if(!new RegExp("^#{1,6} "+m[1].replace(/\./g,"\\.")+"(?:[. ]|$)","m").test(a))errors.push("AGENTS.md missing own section "+m[1])}
   const idx=f["docs/adr/README.md"]||"";if(!idx)errors.push("ADR index missing");for(const p of Object.keys(f).filter(p=>/^docs\/adr\/\d{4}-.+\.md$/.test(p))){if(!idx.includes("("+p.split("/").pop()+")"))errors.push("ADR index omits "+p)}
@@ -30,6 +30,7 @@ function verify(f){
 function selfTests(f){
   const tests=[
     ["length",{"AGENTS.md":f["AGENTS.md"]+"\n"+"extra\n".repeat(160)},"exceeds 150"],
+    ["size",{"AGENTS.md":f["AGENTS.md"]+"x".repeat(24000)},"exceeds 24000"],
     ["relative link",{"README.md":f["README.md"]+"\n[bad](missing.md)\n"},"broken relative link"],
     ["ADR index",{"docs/adr/README.md":"# Index\n"},"ADR index omits"],
     ["CODEOWNERS", {".github/CODEOWNERS":""},"CODEOWNERS missing"],
@@ -47,4 +48,4 @@ const paths=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').
 const files=Object.fromEntries(paths.map(p=>[p,readFileSync(p,'utf8')]));
 const errors=verify(files);
 const failures=selfTests(files);
-if(errors.length||failures.length){console.error([...errors,...failures.map(x=>'Negative fixture failed: '+x)].join('\n'));process.exitCode=1}else{console.log('Documentation and static policy checks passed; all 11 negative fixtures detected their intended defect.');}
+if(errors.length||failures.length){console.error([...errors,...failures.map(x=>'Negative fixture failed: '+x)].join('\n'));process.exitCode=1}else{console.log('Documentation and static policy checks passed; all 12 negative fixtures detected their intended defect.');}
