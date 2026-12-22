@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "repository": "irvantri-standards/standards-array-framework",
+  "checkerRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
+  "policyRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
+  "checkerDigest": "a33f59e132ce756167f92695c19f4530eb7845103c3df25a0223890a62e36760",
+  "policyDigest": "a65830317198da2a80b14dc9165f0202bd30d752da1fb1b799503d9620402f25",
+  "mode": "report-only",
+  "approval": "REC-A04-095"
+}
