@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "irvantri-standards/standards-array-framework",
-  "checkerRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
-  "policyRevision": "3d21dfcd314af424a88df715bad7dcf69443070d",
+  "checkerRevision": "0e329e9c3bf7a2b7ec563512ff47e9b87423e7c9",
+  "policyRevision": "0e329e9c3bf7a2b7ec563512ff47e9b87423e7c9",
   "policyVersion": "pilot-v1",
   "expectedMode": "report-only",
   "environments": [
