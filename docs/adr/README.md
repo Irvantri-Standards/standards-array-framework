@@ -9,3 +9,4 @@
 | 0005 | [Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class](0005-adopt-g01-v460-h02-v300-owner-approval.md) | Accepted | 2026-12-22 |
 | 0006 | [Show the reply screen with every reply to the Owner](0006-reply-screen-every-reply.md) | Superseded by 0007 | 2026-12-24 |
 | 0007 | [Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses](0007-adopt-g01-v800-mobile-first-responses.md) | Accepted | 2026-12-24 |
+| 0009 | [Record neutrality dispositions and re-pin the report-only checker](0009-neutrality-dispositions-and-pin.md) | Accepted | 2026-12-24 |
