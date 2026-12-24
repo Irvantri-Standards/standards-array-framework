@@ -44,6 +44,7 @@ Check command: `node --check scripts/verify.mjs && node scripts/verify.mjs`. The
 - **Required checks:** Verify = `verify` job (required by active main ruleset); initial CI passed. E2E = N/A.
 - **Type check / lint:** JavaScript syntax check = `node --check`; type checker / separate linter = none (plain JavaScript and Markdown; no TypeScript or lint dependencies); documentation checks = `scripts/verify.mjs`.
 - **Bundle budget:** N/A (no browser bundle).
+- **Neutrality profile (G01 §5.12, H01 §5.10):** `.neutrality/profile.json`; report-only `neutrality` job, not a required check (ADR 0008).
 - **Identity model / credentials:** Owner-accepted single-identity model; existing sign-ins adopted as the project credentials policy (ADR 0001). [Owner attestation, 2026-12-15](https://github.com/Irvantri-Standards/standards-array-framework/issues/17#issuecomment-7726543210) confirms sole effective human write/Change Reviewer access including inherited access and existing sign-ins for both platforms; actual access and credentials configuration not independently API-verified.
 - **Agents may merge:** On authorization (ADR 0001); no separate named merge authorization recorded. Active H01 ruleset and separately recorded named authorization required.
 - **Agent identities:** None under the single-identity policy; Owner attests sole effective human write/Change Reviewer access; independent administrative verification remains unavailable.
@@ -115,7 +116,7 @@ Existing sign-ins policy (ADR 0001); [Owner attestation](https://github.com/Irva
 
 | Field | Value |
 | --- | --- |
-| Standards and versions targeted | G01 v4.6.0 ([ADR 0005](docs/adr/0005-adopt-g01-v460-h02-v300-owner-approval.md)), with only the response provisions of G01 v8.0.0 §5.5.10 adopted ahead ([ADR 0007](docs/adr/0007-adopt-g01-v800-mobile-first-responses.md)); G03 v1.2.0 ([ADR 0003](docs/adr/0003-adopt-g03-v120-platform-neutral-execution.md)); H01 v2.0.0; H02 v3.0.0 (ADR 0005) — adoption in progress, not verified as conforming |
+| Standards and versions targeted | G01 v8.0.0; G03 v1.3.0, without the optional §5.12 method; H01 v3.0.0; H02 v3.1.0 ([ADR 0008](docs/adr/0008-target-current-standards-editions.md)) — adoption in progress, not verified as conforming. The neutrality check is report-only, which is not a conformance pass (H01 §5.10.2) |
 | Deployed-app clauses | G02 v2.0.0 in full; G01 §5.3.4 and deployed-app portion of §5.8.4; H01 E2E and production clauses; H02 §5.4.4 — N/A because no production deployment |
 | Inspection cadence | Annually (G03 default); registered in [standards-design/08_Tools/product-inspections.json](https://github.com/Irvantri-Standards/standards-design/blob/665147dc6773afab944227fadf1cdc38f1049001/08_Tools/product-inspections.json) (`665147d`, next review `2027-12-16`); baseline [SAF-INSP-20261216-01](docs/audits/2026-12-16-saf-baseline-inspection-report.md) |
 | Active waivers | None identified; none granted by this proposal |
