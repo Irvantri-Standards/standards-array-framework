@@ -8,6 +8,26 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+
+export function listTrackedFiles(root = ROOT) {
+  return execFileSync('git', ['ls-files', '-z'], {
+    cwd: root,
+    encoding: 'utf8',
+  }).split('\0').filter(Boolean);
+}
+
+export function exitOnGitError(error) {
+  if (error.code === 'ENOENT' && error.path === 'git') {
+    console.error('Missing required runtime: git is not available on PATH. Install Git and retry.');
+  } else if (error.cmd?.startsWith('git ')) {
+    console.error('Git command failed. Run from a complete SAF checkout with Git available.');
+  } else {
+    throw error;
+  }
+  process.exit(1);
+}
+
 function envWithoutPath(emptyBin) {
   const env = {};
   for (const [k, v] of Object.entries(process.env)) {
@@ -36,7 +56,7 @@ function copyTrackedTree(srcRoot, dstRoot, paths) {
   }
 }
 
-export function runNeutralityTests(trackedPaths, srcRoot = process.cwd()) {
+export function runNeutralityTests(trackedPaths, srcRoot = ROOT) {
   const failures = [];
   const baseTmp = mkdtempSync(join(tmpdir(), 'saf neutrality '));
   const relocated = join(baseTmp, 'relocated checkout');
@@ -53,10 +73,7 @@ export function runNeutralityTests(trackedPaths, srcRoot = process.cwd()) {
   };
 
   try {
-    const paths = trackedPaths ?? execFileSync('git', ['ls-files', '-z'], {
-      cwd: srcRoot,
-      encoding: 'utf8',
-    }).split('\0').filter(Boolean);
+    const paths = trackedPaths ?? listTrackedFiles(srcRoot);
 
     copyTrackedTree(srcRoot, relocated, paths);
     execFileSync('git', ['init', '--quiet'], { cwd: relocated });
@@ -75,14 +92,19 @@ export function runNeutralityTests(trackedPaths, srcRoot = process.cwd()) {
       const res = runNode('scripts/verify.mjs', relocated);
       assert.equal(res.status, 0, res.stderr || res.stdout);
       assert.match(res.stdout, /all 12 negative fixtures detected their intended defect/);
+      const nested = runNode('verify.mjs', join(relocated, 'scripts'));
+      assert.equal(nested.status, 0, nested.stderr || nested.stdout);
+      assert.equal(nested.stdout, res.stdout);
     });
 
     check('relocated-spaces:negative', () => {
       try {
         writeFileSync(join(relocated, 'README.md'), `${origReadme}\n[bad](no-such-file.md)\n`);
-        const res = runNode('scripts/verify.mjs', relocated);
-        assert.notEqual(res.status, 0, 'expected non-zero exit for broken link');
-        assert.match(res.stderr, /broken relative link no-such-file\.md/);
+        for (const cwd of [relocated, join(relocated, 'scripts')]) {
+          const res = runNode(join(relocated, 'scripts/verify.mjs'), cwd);
+          assert.notEqual(res.status, 0, 'expected non-zero exit for broken link');
+          assert.match(res.stderr, /broken relative link no-such-file\.md/);
+        }
       } finally {
         writeFileSync(join(relocated, 'README.md'), origReadme);
       }
@@ -168,7 +190,12 @@ export function runNeutralityTests(trackedPaths, srcRoot = process.cwd()) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const failures = runNeutralityTests();
+  let failures;
+  try {
+    failures = runNeutralityTests();
+  } catch (error) {
+    exitOnGitError(error);
+  }
   if (failures.length) {
     console.error(failures.map((x) => `Neutrality check failed: ${x}`).join('\n'));
     process.exitCode = 1;
