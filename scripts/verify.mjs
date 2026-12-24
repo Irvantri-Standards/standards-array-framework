@@ -1,7 +1,7 @@
 // Dependency-free verification of tracked documentation and baseline policy.
-import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { runNeutralityTests } from './neutrality.test.mjs';
+import { ROOT, listTrackedFiles, exitOnGitError, runNeutralityTests } from './neutrality.test.mjs';
 function verify(f){
   const errors=[]; const has=p=>Object.prototype.hasOwnProperty.call(f,p)||Object.keys(f).some(k=>k.startsWith(p.replace(/\/$/,"")+"/"));
   const clean=s=>s.replace(/<!--[\s\S]*?-->/g,"").replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*\r?$/gm,"");
@@ -45,19 +45,13 @@ function selfTests(f){
   ];
   return tests.filter(([_,patch,needle])=>!verify({...f,...patch}).some(e=>e.includes(needle))).map(([name])=>name);
 }
-function listTrackedFiles(){
-  try{
-    return execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);
-  }catch(err){
-    if(err&&err.code==='ENOENT'){
-      console.error('Missing required runtime: git is not available on PATH. Install Git and retry.');
-      process.exit(1);
-    }
-    throw err;
-  }
+let paths;
+try {
+  paths = listTrackedFiles();
+} catch (error) {
+  exitOnGitError(error);
 }
-const paths=listTrackedFiles();
-const files=Object.fromEntries(paths.map(p=>[p,readFileSync(p,'utf8')]));
+const files=Object.fromEntries(paths.map(p=>[p,readFileSync(join(ROOT,p),'utf8')]));
 const errors=verify(files);
 const failures=selfTests(files);
 if(errors.length||failures.length){
