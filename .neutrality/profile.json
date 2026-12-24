@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "repository": "irvantri-standards/standards-array-framework",
-  "checkerRevision": "0e329e9c3bf7a2b7ec563512ff47e9b87423e7c9",
-  "policyRevision": "0e329e9c3bf7a2b7ec563512ff47e9b87423e7c9",
+  "checkerRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
+  "policyRevision": "3b139602bc7803a298740833e1b254ba05e54a0f",
   "policyVersion": "pilot-v1",
   "expectedMode": "report-only",
   "environments": [
@@ -88,7 +88,13 @@
       "pattern": "scripts/neutrality.test.mjs",
       "operation": "verify",
       "kind": "test",
-      "decision": "D1"
+      "decision": "D2"
+    },
+    {
+      "pattern": "scripts/file_maintainability.py",
+      "operation": "verify",
+      "kind": "code",
+      "decision": "D2"
     }
   ],
   "decisions": [
@@ -100,6 +106,15 @@
       "alternative": "Declare an adapter with contract tests.",
       "authority": "issue-48",
       "disposition": "isolated"
+    },
+    {
+      "id": "D2",
+      "operation": "verify",
+      "boundary": "scripts/neutrality.test.mjs and scripts/file_maintainability.py",
+      "rationale": "Both scripts start Git to read tracked files. The test also starts the current Node executable. They name no shell or fixed path, and stop with a message when Git is absent.",
+      "alternative": "Reading the Git object store without Git was rejected: it would duplicate Git in a dependency-free repository.",
+      "authority": "ADR-0009",
+      "disposition": "intrinsic"
     }
   ],
   "adapters": [],
