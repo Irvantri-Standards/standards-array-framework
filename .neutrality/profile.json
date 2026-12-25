@@ -12,6 +12,13 @@
       "runtime": "node22",
       "host": "none",
       "runner": "github-hosted"
+    },
+    {
+      "id": "ubuntu-python312",
+      "os": "ubuntu-24.04",
+      "runtime": "python3.12",
+      "host": "none",
+      "runner": "github-hosted"
     }
   ],
   "operations": [
@@ -21,6 +28,20 @@
       "capability": "repository-read",
       "optional": false,
       "acceptance": "Every tracked path is scanned or excluded with a reason."
+    },
+    {
+      "id": "repository-check",
+      "environment": "ubuntu-node22",
+      "capability": "git-and-node",
+      "optional": false,
+      "acceptance": "The 50 reference cases, documentation and policy checks and four paired neutrality checks pass. Without Git the check stops with a message."
+    },
+    {
+      "id": "file-size-report",
+      "environment": "ubuntu-python312",
+      "capability": "git-and-python",
+      "optional": true,
+      "acceptance": "The advisory report lists changed files above the size limits. Without Git, or with an unknown revision, it stops with a message and gives no result."
     }
   ],
   "paths": [
@@ -76,25 +97,55 @@
       "pattern": ".github/workflows/",
       "operation": "verify",
       "kind": "ci",
-      "decision": "D1"
+      "decision": "D2"
     },
     {
       "pattern": "scripts/saf-reference.test.mjs",
-      "operation": "verify",
+      "operation": "repository-check",
       "kind": "test",
-      "decision": "D1"
+      "decision": "D3"
     },
     {
       "pattern": "scripts/neutrality.test.mjs",
-      "operation": "verify",
+      "operation": "repository-check",
       "kind": "test",
-      "decision": "D2"
+      "decision": "D3"
     },
     {
       "pattern": "scripts/file_maintainability.py",
-      "operation": "verify",
+      "operation": "file-size-report",
       "kind": "code",
-      "decision": "D2"
+      "decision": "D4"
+    },
+    {
+      "pattern": "scripts/saf-reference.mjs",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "scripts/verify.mjs",
+      "operation": "repository-check",
+      "kind": "code",
+      "decision": "D3"
+    },
+    {
+      "pattern": "scripts/test_file_maintainability.py",
+      "operation": "file-size-report",
+      "kind": "code",
+      "decision": "D4"
+    },
+    {
+      "pattern": "scripts/file-maintainability.json",
+      "operation": "file-size-report",
+      "kind": "code",
+      "decision": "D4"
+    },
+    {
+      "pattern": "scripts/file-maintainability-baseline.json",
+      "operation": "file-size-report",
+      "kind": "code",
+      "decision": "D4"
     }
   ],
   "decisions": [
@@ -110,10 +161,28 @@
     {
       "id": "D2",
       "operation": "verify",
-      "boundary": "scripts/neutrality.test.mjs and scripts/file_maintainability.py",
-      "rationale": "Both scripts start Git to read tracked files. The test also starts the current Node executable. They name no shell or fixed path, and stop with a message when Git is absent.",
+      "boundary": ".github/workflows/",
+      "rationale": "GitHub is the required host of the repository and runs these workflows.",
+      "alternative": "None accepted. Without GitHub the operation is unsupported and stops or hands off.",
+      "authority": "REC-A04-094",
+      "disposition": "isolated"
+    },
+    {
+      "id": "D3",
+      "operation": "repository-check",
+      "boundary": "scripts/neutrality.test.mjs",
+      "rationale": "It starts Git to read tracked files and the current Node executable. It names no shell or fixed path, and stops with a message when Git is absent.",
       "alternative": "Reading the Git object store without Git was rejected: it would duplicate Git in a dependency-free repository.",
       "authority": "ADR-0009",
+      "disposition": "intrinsic"
+    },
+    {
+      "id": "D4",
+      "operation": "file-size-report",
+      "boundary": "scripts/file_maintainability.py and scripts/test_file_maintainability.py",
+      "rationale": "Comparing Git revisions needs Git. The test starts Git and the current Python executable. Both find their files from their own location.",
+      "alternative": "Reading the Git object store without Git was rejected: it would duplicate Git in a dependency-free repository.",
+      "authority": "ADR-0012",
       "disposition": "intrinsic"
     }
   ],
