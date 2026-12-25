@@ -1,12 +1,12 @@
 # SAF conformance-test catalog
 
-**Status:** Informative candidate test catalog; not an executable suite or Approved specification.  
+**Status:** Informative draft catalog with 50 executable [reference cases](reference-harness.md). Formal approval remains pending.
 **Date:** 2026-12-15  
 **Subject:** [SAF-CORE v0.5.0 Draft](https://github.com/Irvantri-Standards/standards-array-framework/blob/533d46c9a8560d3a55a18ef507b316c429ff995b/SAF-CORE.md), merged through PR #24. T01 and T02 are current draft requirements ([owner decision](https://github.com/Irvantri-Standards/standards-array-framework/issues/20#issuecomment-7726689885)); neither this draft nor the catalog is an Approved baseline. The catalog retains the 50 original case IDs.
 
 ## 1. Purpose and execution rules
 
-Use this catalog to review declarations and expected results independent of storage or programming language. It does not define a serialization, implementation API, universal profile, operation catalog, or universal error code. Test identifiers are catalog-local. This is a candidate for technical reviewer validation before it becomes an implementation test suite.
+Use this catalog to review declarations and expected results independent of storage or programming language. It does not define a serialization, implementation API, universal profile, operation catalog, or universal error code. Test identifiers are catalog-local. The reference harness checks the draft expectations against synthetic fixtures.
 
 Each case has a declared fixture, core section and expected outcome. PASS means the implementation or reviewer obtains the specified outcome, including rejection for a negative case. REJECT means the tested declaration or claimed validation result violates the cited rule; it does not prescribe an exception type. NOT APPLICABLE describes a check or structurally present value as indicated in context, not a failed test or absent region. If the implementation cannot run a case, record NOT RUN and why. Do not treat an omitted test as passed.
 
@@ -103,4 +103,4 @@ For each run or human review, record case ID, exact core edition and commit, dec
 | --- | --- | --- | --- | --- | --- | --- |
 | Example record | Exact commit | Not run | See case | Not observed | NOT RUN | — |
 
-The catalog itself has not been executed against a conforming implementation. The earlier [preliminary verification](https://github.com/Irvantri-Standards/standards-array-framework/issues/20) recalculated literal geometry and worked examples and parsed JSON, but did not exercise a SAF validator, Excel runtime or implementation. The repository CI checks documentation and static policy, not these semantic cases. The catalog needs qualified technical review and executable, host-independent fixture coverage before being used as a formal acceptance gate. The separate [reference harness issue](https://github.com/Irvantri-Standards/standards-array-framework/issues/26) tracks this work; no harness result or formal approval is claimed.
+The [CI workflow](../.github/workflows/ci.yml) runs all 50 cases in the `verify` job on every pull request. A failure blocks that check. The [reference harness](reference-harness.md) covers synthetic fixtures only. Passing establishes agreement with the draft examples within that scope. Formal acceptance still requires qualified technical review. Excel runtime behavior and external implementations require separate verification.

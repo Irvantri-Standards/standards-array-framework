@@ -1,6 +1,6 @@
 # SAF v0.5.0 reference verification harness
 
-**Status:** Optional manual verification tooling ([Issue #26](https://github.com/Irvantri-Standards/standards-array-framework/issues/26)); not a normative SAF runtime, public serialization, or formal `G03` Inspection.  
+**Status:** Draft verification tooling for CI and local use ([Issue #26](https://github.com/Irvantri-Standards/standards-array-framework/issues/26)). The harness has no normative status.
 **Date:** 2026-12-16  
 **Pinned subject:** [SAF-CORE v0.5.0 Draft](../SAF-CORE.md) (merged at `533d46c9a8560d3a55a18ef507b316c429ff995b`) and [conformance-test catalog](conformance-test-catalog.md) (synchronized at `b0600190e4ef8a8bca8fd5f6bc669d7acd013f17`).
 
@@ -12,11 +12,13 @@
   - Inputs are trusted in-memory synthetic fixtures only — no `eval`, no network access, no arbitrary file writes, and zero external dependencies.
   - `SAF-E05` checks spreadsheet dataset arithmetic only; Excel runtime evaluation remains separate.
   - `SAF-E06` parses the illustrative JSON block in [SAF-CORE.md](../SAF-CORE.md) §14.2 for JSON syntax only, not schema, expression grammar, or semantic conformance.
-  - Passing this optional manual runner does not certify external implementations, alter `scripts/verify.mjs` or `.github/workflows/ci.yml`, or constitute formal `G03` Inspection approval.
+  - Passing does not certify external implementations or constitute formal `G03` Inspection approval.
 
 ## 2. Manual execution command
 
-Run from the repository root with Node.js (zero packages installed):
+On every pull request, the [CI workflow](../.github/workflows/ci.yml) runs `node scripts/saf-reference.test.mjs` with Node.js 22 as a separate step in the required `verify` job. A nonzero exit fails the job. The documentation and policy checks remain in `scripts/verify.mjs`.
+
+To include syntax checks locally, run from the repository root with Node.js 22. No package installation is needed.
 
 ```sh
 node --check scripts/saf-reference.mjs && node --check scripts/saf-reference.test.mjs && node scripts/saf-reference.test.mjs
