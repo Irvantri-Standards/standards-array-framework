@@ -117,7 +117,7 @@ Existing sign-ins policy (ADR 0001); [Owner attestation](https://github.com/Irva
 
 | Field | Value |
 | --- | --- |
-| Standards and versions targeted | G01 v8.0.0; G03 v1.3.0, without the optional §5.12 method; H01 v3.1.0; H02 v3.1.0 ([ADR 0008](docs/adr/0008-target-current-standards-editions.md), [ADR 0011](docs/adr/0011-enforcing-neutrality-scan.md)) — adoption in progress, not verified as conforming. The active `Neutrality` ruleset requires the neutrality check |
+| Standards and versions targeted | G01 v8.0.0; G03 v1.3.0, without the optional §5.12 method; H01 v3.1.0; H02 v3.1.0 ([ADR 0008](docs/adr/0008-target-current-standards-editions.md), [ADR 0011](docs/adr/0011-enforcing-neutrality-scan.md)) — adoption in progress, not verified as conforming. Neutrality criteria `H01-C11` to `H01-C14` and `G01-C14` to `G01-C17` assessed as met on 2026-12-25 ([evidence](https://github.com/Irvantri-Standards/standards-design/issues/434)); other criteria not assessed here. The active `Neutrality` ruleset requires the neutrality check |
 | Deployed-app clauses | G02 v2.0.0 in full; G01 §5.3.4 and deployed-app portion of §5.8.4; H01 E2E and production clauses; H02 §5.4.4 — N/A because no production deployment |
 | Inspection cadence | Annually (G03 default); registered in [standards-design/08_Tools/product-inspections.json](https://github.com/Irvantri-Standards/standards-design/blob/665147dc6773afab944227fadf1cdc38f1049001/08_Tools/product-inspections.json) (`665147d`, next review `2027-12-16`); baseline [SAF-INSP-20261216-01](docs/audits/2026-12-16-saf-baseline-inspection-report.md) |
 | Active waivers | None identified; none granted by this proposal |
