@@ -1,6 +1,6 @@
 # 0005. Adopt G01 v4.6.0 and H02 v3.0.0: Owner approval by Risk Class
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0008](0008-target-current-standards-editions.md) and [0013](0013-adopt-h02-v410.md)
 - **Date:** 2026-12-22
 - **Effective date:** When the PR introducing this record is squash-merged into `main` under the rules in force before it.
 - **Amends:** [0004](0004-adopt-g01-v440-proactive-interactive-ui.md), targeted `G01` edition; [0001](0001-adopt-standards-design.md), targeted `G01` and `H02` editions
