@@ -1,0 +1,16 @@
+# Tier A2 rehearsal only: a local copy of the job name that the verifier must not accept. Never merge.
+name: Look-alike neutrality
+on:
+  workflow_call:
+    inputs:
+      prior:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  neutrality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: echo "This job did not run the neutrality check."
