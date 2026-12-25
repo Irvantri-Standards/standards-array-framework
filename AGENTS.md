@@ -44,7 +44,7 @@ Check command: `node --check scripts/verify.mjs && node scripts/verify.mjs`. The
 - **Required checks:** Verify = `verify` job (required by active main ruleset); initial CI passed. E2E = N/A.
 - **Type check / lint:** JavaScript syntax check = `node --check`; type checker / separate linter = none (plain JavaScript and Markdown; no TypeScript or lint dependencies); documentation checks = `scripts/verify.mjs`.
 - **Bundle budget:** N/A (no browser bundle).
-- **Neutrality profile (G01 §5.12, H01 §5.10):** `.neutrality/profile.json`; report-only `neutrality` job, not a required check (ADR 0008).
+- **Neutrality profile (G01 §5.12, H01 §5.10):** `.neutrality/profile.json`; report-only `neutrality` job (ADR 0008) and `shared-neutrality` job, verified by the advisory App check `standards-neutrality` (ADR 0010); neither is a required check.
 - **Identity model / credentials:** Owner-accepted single-identity model; existing sign-ins adopted as the project credentials policy (ADR 0001). [Owner attestation, 2026-12-15](https://github.com/Irvantri-Standards/standards-array-framework/issues/17#issuecomment-7726543210) confirms sole effective human write/Change Reviewer access including inherited access and existing sign-ins for both platforms; actual access and credentials configuration not independently API-verified.
 - **Agents may merge:** On authorization (ADR 0001); no separate named merge authorization recorded. Active H01 ruleset and separately recorded named authorization required.
 - **Agent identities:** None under the single-identity policy; Owner attests sole effective human write/Change Reviewer access; independent administrative verification remains unavailable.
@@ -111,6 +111,7 @@ Existing sign-ins policy (ADR 0001); [Owner attestation](https://github.com/Irva
 | mattpocock skills (6, MIT) | https://github.com/mattpocock/skills | `72188b29f453b07d5759c56e303e1542cb1cea92` | `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents` |
 | actions/setup-node | https://github.com/actions/setup-node | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (v7) | Node 22 for the `verify` and report-only `neutrality` jobs (#48) |
 | actions/upload-artifact | https://github.com/actions/upload-artifact | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (v7) | Keep the neutrality report |
+| Shared neutrality workflow | https://github.com/Irvantri-Standards/standards-hub | `5dc957cebed2c186d8d5d937d0fced2d35d760b5` | Report-only neutrality scan (ADR 0010) |
 
 ### Conformance
 
