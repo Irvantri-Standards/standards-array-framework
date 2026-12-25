@@ -44,7 +44,7 @@ Check command: `node --check scripts/verify.mjs && node scripts/verify.mjs`. The
 - **Required checks:** Verify = `verify` job (required by active main ruleset); initial CI passed. E2E = N/A.
 - **Type check / lint:** JavaScript syntax check = `node --check`; type checker / separate linter = none (plain JavaScript and Markdown; no TypeScript or lint dependencies); documentation checks = `scripts/verify.mjs`.
 - **Bundle budget:** N/A (no browser bundle).
-- **Neutrality profile (G01 §5.12, H01 §5.10):** `.neutrality/profile.json`; report-only `neutrality` job (ADR 0008) and `shared-neutrality` job, verified by the advisory App check `standards-neutrality` (ADR 0010); neither is a required check.
+- **Neutrality profile (G01 §5.12, H01 §5.10):** `.neutrality/profile.json`; enforcing `shared-neutrality` job; Independent Neutrality Check (H01 §5.10.7) = `standards-neutrality`, GitHub App ID `6388447` (ADR 0011); not a required check until a ruleset requires it.
 - **Identity model / credentials:** Owner-accepted single-identity model; existing sign-ins adopted as the project credentials policy (ADR 0001). [Owner attestation, 2026-12-15](https://github.com/Irvantri-Standards/standards-array-framework/issues/17#issuecomment-7726543210) confirms sole effective human write/Change Reviewer access including inherited access and existing sign-ins for both platforms; actual access and credentials configuration not independently API-verified.
 - **Agents may merge:** On authorization (ADR 0001); no separate named merge authorization recorded. Active H01 ruleset and separately recorded named authorization required.
 - **Agent identities:** None under the single-identity policy; Owner attests sole effective human write/Change Reviewer access; independent administrative verification remains unavailable.
@@ -109,15 +109,14 @@ Existing sign-ins policy (ADR 0001); [Owner attestation](https://github.com/Irva
 | Node.js | GitHub-hosted `ubuntu-24.04` runner via actions/setup-node | Node 22; no package installation | Run dependency-free checks |
 | `verification-before-completion` (`v7.0.2`, MIT) | https://github.com/obra/superpowers, vendored in `.agents/skills/verification-before-completion/` | `22f0b463e7a5e579904dd6211a520321035526f7` (`sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3`) | Pre-completion command evidence (no bundled scripts or hooks) |
 | mattpocock skills (6, MIT) | https://github.com/mattpocock/skills | `72188b29f453b07d5759c56e303e1542cb1cea92` | `domain-modeling`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `diagnosing-bugs`, `writing-for-agents` |
-| actions/setup-node | https://github.com/actions/setup-node | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (v7) | Node 22 for the `verify` and report-only `neutrality` jobs (#48) |
-| actions/upload-artifact | https://github.com/actions/upload-artifact | `cf430e030ddbb5b0abf93d22962f4752f3646cd9` (v7) | Keep the neutrality report |
-| Shared neutrality workflow | https://github.com/Irvantri-Standards/standards-hub | `5dc957cebed2c186d8d5d937d0fced2d35d760b5` | Report-only neutrality scan (ADR 0010) |
+| actions/setup-node | https://github.com/actions/setup-node | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` (v7) | Node 22 for the `verify` job |
+| Shared neutrality workflow | https://github.com/Irvantri-Standards/standards-hub | `a17e3e0d4c2986791a551715e0e41216569f2175` | Enforcing neutrality scan (ADR 0011) |
 
 ### Conformance
 
 | Field | Value |
 | --- | --- |
-| Standards and versions targeted | G01 v8.0.0; G03 v1.3.0, without the optional §5.12 method; H01 v3.0.0; H02 v3.1.0 ([ADR 0008](docs/adr/0008-target-current-standards-editions.md)) — adoption in progress, not verified as conforming. The neutrality check is report-only, which is not a conformance pass (H01 §5.10.2) |
+| Standards and versions targeted | G01 v8.0.0; G03 v1.3.0, without the optional §5.12 method; H01 v3.1.0; H02 v3.1.0 ([ADR 0008](docs/adr/0008-target-current-standards-editions.md), [ADR 0011](docs/adr/0011-enforcing-neutrality-scan.md)) — adoption in progress, not verified as conforming. No ruleset requires the neutrality check yet |
 | Deployed-app clauses | G02 v2.0.0 in full; G01 §5.3.4 and deployed-app portion of §5.8.4; H01 E2E and production clauses; H02 §5.4.4 — N/A because no production deployment |
 | Inspection cadence | Annually (G03 default); registered in [standards-design/08_Tools/product-inspections.json](https://github.com/Irvantri-Standards/standards-design/blob/665147dc6773afab944227fadf1cdc38f1049001/08_Tools/product-inspections.json) (`665147d`, next review `2027-12-16`); baseline [SAF-INSP-20261216-01](docs/audits/2026-12-16-saf-baseline-inspection-report.md) |
 | Active waivers | None identified; none granted by this proposal |
