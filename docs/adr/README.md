@@ -11,4 +11,5 @@
 | 0007 | [Adopt G01 v8.0.0 §5.5.10: complete mobile-first Agent Responses](0007-adopt-g01-v800-mobile-first-responses.md) | Accepted, amended by 0008 | 2026-12-24 |
 | 0008 | [Target G01 v8.0.0, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0](0008-target-current-standards-editions.md) | Accepted | 2026-12-24 |
 | 0009 | [Record neutrality dispositions and re-pin the report-only checker](0009-neutrality-dispositions-and-pin.md) | Accepted | 2026-12-24 |
-| 0010 | [Call the shared report-only neutrality check](0010-shared-report-only-neutrality-check.md) | Accepted | 2026-12-25 |
+| 0010 | [Call the shared report-only neutrality check](0010-shared-report-only-neutrality-check.md) | Superseded by 0011 | 2026-12-25 |
+| 0011 | [Run the shared neutrality scan in enforcing mode](0011-enforcing-neutrality-scan.md) | Accepted | 2026-12-25 |

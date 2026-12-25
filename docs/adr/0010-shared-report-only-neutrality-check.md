@@ -1,6 +1,6 @@
 # 0010. Call the shared report-only neutrality check
 
-- **Status:** Accepted
+- **Status:** Superseded by [0011](0011-enforcing-neutrality-scan.md)
 - **Date:** 2026-12-25
 - **Effective date:** When the PR introducing this record is squash-merged into `main`.
 - **Context:** The `neutrality` job reads its pins from this repository and runs from a workflow that a pull request can edit. A pull request could therefore weaken its own check. The hosted rehearsal ([evidence](https://github.com/Irvantri-Standards/standards-design/issues/388#issuecomment-8058730425)) showed that an independent GitHub App refuses a removed scan, a look-alike scan and a replaced report.
