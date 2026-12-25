@@ -1,6 +1,6 @@
 # 0009. Record neutrality dispositions and re-pin the report-only checker
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [0012](0012-neutrality-operations-and-coverage.md)
 - **Date:** 2026-12-24
 - **Effective date:** When the PR introducing this record is squash-merged into `main`.
 - **Context:** The report-only neutrality job (`REC-A04-095`) finds no blocking item here. It lists two `native-import` items for a reviewer, and `G01 §5.12.8` asks for a recorded disposition of each.
