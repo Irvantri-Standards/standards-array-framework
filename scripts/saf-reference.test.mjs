@@ -660,6 +660,71 @@ const CASES = [
   }],
 ];
 
+// Regression checks outside the 50-case catalog. They report separately and never change its totals.
+function runCrate(grades, total, { overrides = true, emptyCellPolicy = 'skip', cells = [[120, 20], [90, null], [60, 10], [null, null]] } = {}) {
+  const kg = (v) => (v === null ? emptyCell() : typeof v === 'number' ? populated(v, 'kg') : v);
+  return evaluateArray({
+    name: 'crate', form: 'full', emptyCellPolicy, emptyInputPolicy: 'unavailable', errorPolicy: 'strict',
+    fields: [
+      { id: 'gross', label: 'Gross', unit: 'kg', global: { operation: 'SUM', inputs: ['gross'], outputUnit: 'kg', emptyCellPolicy: 'skip' } },
+      { id: 'tare', label: 'Tare', unit: 'kg', global: { operation: 'AVG', inputs: ['tare'], outputUnit: 'kg', emptyCellPolicy: 'zero' } },
+      { id: 'grade', label: 'Grade', global: { operation: 'NONE' } },
+    ],
+    total,
+    totalOverrides: overrides ? { 1: { operation: 'SUM', inputs: ['gross'], outputUnit: 'kg', emptyCellPolicy: 'skip' } } : {},
+    yield: { mode: 'global-total', source: 'total', operation: 'SUM', emptyCellPolicy: 'skip' },
+    rows: cells.map(([gross, tare], i) => ({
+      // The harness has no category values, so eligibility stands in for grade A.
+      label: `Crate ${i + 1}`, eligible: grades[i] === 'A', values: { gross: kg(gross), tare: kg(tare), grade: emptyCell() },
+    })),
+  });
+}
+
+const REGRESSIONS = [
+  ['#86 crate example: propagate gives an empty Total and Yield 240 kg', () => {
+    const net = { operation: 'SUB', inputs: ['gross', 'tare'], outputUnit: 'kg', emptyCellPolicy: 'propagate' };
+    for (const [grades, eligible] of [['AABA', true], ['BBBB', false]]) {
+      const res = runCrate(grades, net);
+      assert.equal(res.ok, true);
+      assert.deepEqual(res.totals.map((t) => t.state), ['populated', 'populated', 'populated', 'empty']);
+      [100n, 90n, 50n].forEach((v, i) => assert.equal(res.totals[i].value.eq(v), true));
+      assert.equal(res.yield.state, 'populated');
+      assert.equal(res.yield.value.eq(240n), true);
+      assert.equal(res.yield.unit, 'kg');
+      assert.equal(res.crossFoot.status, 'NOT_APPLICABLE');
+      assert.equal(res.globals.grade.state, 'not_applicable');
+      assert.equal(res.globals.gross.state, eligible ? 'populated' : 'unavailable');
+      assert.equal(res.globals.tare.state, eligible ? 'populated' : 'unavailable');
+      if (eligible) {
+        assert.equal(res.globals.gross.value.eq(210n), true);
+        assert.equal(res.globals.tare.value.mul(3n).eq(20n), true);
+      }
+    }
+  }],
+  ['#86 SUB, MUL and DIV apply propagate, zero and error to an empty input', () => {
+    const crate2 = (operation, emptyCellPolicy, inputs = ['gross', 'tare']) =>
+      runCrate('AAAA', { operation, inputs, emptyCellPolicy }, { overrides: false }).totals[1];
+    for (const op of ['SUB', 'MUL', 'DIV']) {
+      assert.equal(crate2(op, 'propagate').state, 'empty', op);
+      const failed = crate2(op, 'error');
+      assert.deepEqual([failed.state, failed.reason], ['derivation_error', 'empty_cell_error'], op);
+    }
+    assert.equal(crate2('SUB', 'zero').value.eq(90n), true);
+    assert.equal(crate2('MUL', 'zero').value.eq(0n), true);
+    assert.equal(crate2('DIV', 'zero').reason, 'division_by_zero');
+    assert.equal(crate2('DIV', 'zero', ['tare', 'gross']).value.eq(0n), true);
+  }],
+  ['#86 an invalid input is an error even next to an empty one, in either order', () => {
+    const total = { operation: 'SUB', inputs: ['gross', 'tare'], emptyCellPolicy: 'propagate' };
+    const res = runCrate('BB', total, { overrides: false, cells: [[null, invalidCell('bad')], [invalidCell('bad'), null]] });
+    assert.deepEqual(res.totals.map((t) => t.state), ['derivation_error', 'derivation_error']);
+  }],
+  ['#86 an empty input without a declared policy is rejected, as for SUM', () => {
+    const res = runCrate('AAAA', { operation: 'SUB', inputs: ['gross', 'tare'] }, { overrides: false, emptyCellPolicy: null });
+    assertReject(res, 'MISSING_EMPTY_CELL_POLICY', 'undeclared policy');
+  }],
+];
+
 // Verify exact 1:1 parity against docs/conformance-test-catalog.md
 const catalogText = readFileSync(join(ROOT, 'docs', 'conformance-test-catalog.md'), 'utf8');
 const catalogIds = [...catalogText.matchAll(/^\|\s*(SAF-[A-Z]\d{2})\s*\|/gm)].map((m) => m[1]);
@@ -690,7 +755,17 @@ for (const [id, title, fn] of CASES) {
 
 console.log(`SAF v0.5.0 Reference Harness (${process.version}): ${passed}/${CASES.length} PASS, ${failed} FAIL, 0 NOT RUN`);
 console.log('Scope: synthetic in-memory fixtures only (E05 = arithmetic only, Excel runtime separate; E06 = JSON syntax only).');
-if (failed > 0) {
+let regressionsPassed = 0;
+for (const [title, fn] of REGRESSIONS) {
+  try {
+    fn();
+    regressionsPassed++;
+  } catch (err) {
+    failures.push({ id: 'REGRESSION', title, error: err instanceof Error ? err.message : String(err) });
+  }
+}
+console.log(`Regression checks outside the catalog: ${regressionsPassed}/${REGRESSIONS.length} PASS`);
+if (failures.length > 0) {
   for (const f of failures) {
     console.error(`FAIL ${f.id} (${f.title}): ${f.error}`);
   }

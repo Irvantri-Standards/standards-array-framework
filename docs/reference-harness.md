@@ -12,6 +12,8 @@
   - Inputs are trusted in-memory synthetic fixtures only — no `eval`, no network access, no arbitrary file writes, and zero external dependencies.
   - `SAF-E05` checks spreadsheet dataset arithmetic only; Excel runtime evaluation remains separate.
   - `SAF-E06` parses the illustrative JSON block in [SAF-CORE.md](../SAF-CORE.md) §14.2 for JSON syntax only, not schema, expression grammar, or semantic conformance.
+  - Regression checks outside the catalog run in the same command and are counted separately.
+  - SAF-CORE §9 does not define `skip` for a row expression that is not a reduction (`SUB`, `MUL`, `DIV`). The harness returns a derivation error there; this is a tool limit, not a rule.
   - Passing does not certify external implementations or constitute formal `G03` Inspection approval.
 
 ## 2. Manual execution command

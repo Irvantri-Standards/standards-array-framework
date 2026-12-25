@@ -495,6 +495,20 @@ function reduceSeries(op, cells, policies) {
   return { reject: reject('UNSUPPORTED_OPERATION', `Unsupported reduction operation ${op}`) };
 }
 
+// Applies the declared empty-cell policy (§9) to one populated, empty or null operand of a row expression.
+// Returns { cell } to compute with, or { result } that ends the expression.
+function resolveOperand(cell, unit, emptyCellPolicy, reason) {
+  if (cell.state === 'populated') return { cell };
+  if (emptyCellPolicy === 'propagate') return { result: emptyCell() };
+  if (emptyCellPolicy === 'zero') return { cell: populated(0n, cell.unit ?? unit) };
+  if (emptyCellPolicy === 'error') return { result: derivationErrorCell('empty_cell_error') };
+  if (!emptyCellPolicy) {
+    return { result: { reject: reject('MISSING_EMPTY_CELL_POLICY', 'Empty cell encountered with no declared empty-cell policy (§9)') } };
+  }
+  // §9 does not define skip for an expression that is not a reduction: report an error, do not guess.
+  return { result: derivationErrorCell(reason) };
+}
+
 function evalRowExpr(contract, rowCells, fieldUnits, policies) {
   const op = contract.operation;
   if (op === 'NONE') return notApplicableCell('operation_none');
@@ -504,34 +518,35 @@ function evalRowExpr(contract, rowCells, fieldUnits, policies) {
     return reduceSeries(op, selected, { ...policies, outputUnit: contract.outputUnit });
   }
 
+  if (op !== 'MUL' && op !== 'SUB' && op !== 'DIV') {
+    return { reject: reject('UNSUPPORTED_OPERATION', `Unsupported row operation ${op}`) };
+  }
+  const [aId, bId] = contract.inputs ?? [];
+  const constant = op === 'MUL' && contract.constant !== undefined;
+  const second = constant ? populated(contract.constant, contract.constantUnit ?? 'unitless') : rowCells[bId];
+  const reason = `non_populated_${op.toLowerCase()}`;
+  // An error in either operand is reported first, so that an empty cell never hides it.
+  const usable = (c) => c.state === 'populated' || c.state === 'empty' || c.state === 'null';
+  if (!usable(rowCells[aId]) || !usable(second)) return derivationErrorCell(reason);
+  const left = resolveOperand(rowCells[aId], fieldUnits[aId], policies.emptyCellPolicy, reason);
+  if (left.result) return left.result;
+  const right = resolveOperand(second, fieldUnits[bId], policies.emptyCellPolicy, reason);
+  if (right.result) return right.result;
+  const a = left.cell;
+  const b = right.cell;
+
   if (op === 'MUL') {
-    const [aId, bId] = contract.inputs ?? [];
-    const a = rowCells[aId];
-    const b = contract.constant !== undefined ? populated(contract.constant, contract.constantUnit ?? 'unitless') : rowCells[bId];
-    if (a.state !== 'populated' || b.state !== 'populated') return derivationErrorCell('non_populated_mul');
     const outUnit = contract.outputUnit ?? resolveUnitMul(a.unit ?? fieldUnits[aId], b.unit ?? fieldUnits[bId]);
     return populated(a.value.mul(b.value), outUnit);
   }
 
   if (op === 'SUB') {
-    const [aId, bId] = contract.inputs ?? [];
-    const a = rowCells[aId];
-    const b = rowCells[bId];
-    if (a.state !== 'populated' || b.state !== 'populated') return derivationErrorCell('non_populated_sub');
     if (a.unit !== b.unit) return { reject: reject('INCOMPATIBLE_UNITS', `Cannot subtract ${b.unit} from ${a.unit}`) };
     return populated(a.value.sub(b.value), contract.outputUnit ?? a.unit);
   }
 
-  if (op === 'DIV') {
-    const [aId, bId] = contract.inputs ?? [];
-    const a = rowCells[aId];
-    const b = rowCells[bId];
-    if (a.state !== 'populated' || b.state !== 'populated') return derivationErrorCell('non_populated_div');
-    if (b.value.num === 0n) return derivationErrorCell('division_by_zero');
-    return populated(a.value.div(b.value), contract.outputUnit ?? 'unitless');
-  }
-
-  return { reject: reject('UNSUPPORTED_OPERATION', `Unsupported row operation ${op}`) };
+  if (b.value.num === 0n) return derivationErrorCell('division_by_zero');
+  return populated(a.value.div(b.value), contract.outputUnit ?? 'unitless');
 }
 
 export function evaluateArray(spec) {
