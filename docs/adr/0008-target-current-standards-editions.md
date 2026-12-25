@@ -1,6 +1,6 @@
 # 0008. Target G01 v8.0.0, G03 v1.3.0, H01 v3.0.0 and H02 v3.1.0
 
-- **Status:** Accepted, amended by [0013](0013-adopt-h02-v410.md)
+- **Status:** Accepted, amended by [0013](0013-adopt-h02-v410.md) and [0014](0014-target-g01-v810.md)
 - **Date:** 2026-12-24
 - **Effective date:** When the PR introducing this record is squash-merged into `main`.
 - **Amends:** the target editions in [0003](0003-adopt-g03-v120-platform-neutral-execution.md), [0005](0005-adopt-g01-v460-h02-v300-owner-approval.md) and [0007](0007-adopt-g01-v800-mobile-first-responses.md), from the effective date. Their other provisions stand and their text is unchanged; the [index](README.md) carries the current status.
