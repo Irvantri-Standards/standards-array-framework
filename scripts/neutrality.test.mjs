@@ -91,7 +91,7 @@ export function runNeutralityTests(trackedPaths, srcRoot = ROOT) {
       assert.equal(syntax.status, 0, syntax.stderr || syntax.stdout);
       const res = runNode('scripts/verify.mjs', relocated);
       assert.equal(res.status, 0, res.stderr || res.stdout);
-      assert.match(res.stdout, /all 12 negative fixtures detected their intended defect/);
+      assert.match(res.stdout, /all 14 negative fixtures detected their intended defect/);
       const nested = runNode('verify.mjs', join(relocated, 'scripts'));
       assert.equal(nested.status, 0, nested.stderr || nested.stdout);
       assert.equal(nested.stdout, res.stdout);
