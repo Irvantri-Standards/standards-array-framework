@@ -22,3 +22,11 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python3 scripts/file_maintainability.py --base "$BASE_SHA" --head "$HEAD_SHA"
+
+  # Comparison only (#92). The job above stays in charge until both agree.
+  shared:
+    permissions:
+      contents: read
+    uses: Irvantri-Standards/standards-hub/.github/workflows/file-maintainability.yml@22a33539c82c4e66f49b4ea30aa163ed929ef122 # standards-hub#44
+    with:
+      policy: scripts/file-maintainability.json
