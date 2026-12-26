@@ -7,10 +7,15 @@ import { ROOT, listTrackedFiles, exitOnGitError, runNeutralityTests } from './ne
 const CHECKER='scripts/file_maintainability.py';
 const CHECKER_SHA256='8584f56103ba5f6355952d6d3b9a15f7ad58f7f49e52287758e98b9f32c87ddf';
 const CHECKER_COMMIT='22a33539c82c4e66f49b4ea30aa163ed929ef122';
+// Identical copy from standards-hub at 6d192cb70f07acf5779719c41bfc086220ef7755 (ADR 0016).
+const PR_CHECKER='scripts/pr_body_check.py';
+const PR_CHECKER_SHA256='5d973797594c113d8dcfc34d7b418b6bb1a5d595e1893b2af1f0fab98e3308e0';
 function checkSharedChecker(f){
   const errors=[];
-  const copy=(f[CHECKER]||'').replace(/\r\n/g,'\n'); // A checkout may convert line endings.
-  if(createHash('sha256').update(copy).digest('hex')!==CHECKER_SHA256)errors.push(CHECKER+': differs from the shared checker; change it in standards-hub');
+  for(const [path,digest] of [[CHECKER,CHECKER_SHA256],[PR_CHECKER,PR_CHECKER_SHA256]]){
+    const copy=(f[path]||'').replace(/\r\n/g,'\n'); // A checkout may convert line endings.
+    if(createHash('sha256').update(copy).digest('hex')!==digest)errors.push(path+': differs from the shared checker; change it in standards-hub');
+  }
   const pins=[...(f['.github/workflows/file-maintainability.yml']||'').matchAll(/standards-hub\/\.github\/workflows\/file-maintainability\.yml@(\S+)/g)].map(m=>m[1]);
   if(pins.length!==1||pins[0]!==CHECKER_COMMIT)errors.push('File-size workflow must be pinned once, to the commit of the shared checker');
   return errors;
@@ -56,7 +61,8 @@ function selfTests(f){
     ["skill copy",{".agents/skills/demo/SKILL.md":"one",".claude/skills/demo/SKILL.md":"two"},"Skill copy differs"],
     ["own section",{"AGENTS.md":f["AGENTS.md"]+"\nAGENTS.md §999\n"},"missing own section"],
     ["anchor",{"README.md":f["README.md"]+"\n[bad](SAF-CORE.md#no-such-heading)\n"},"missing anchor"],
-    ["shared checker",{[CHECKER]:f[CHECKER]+"# changed\n"},"differs from the shared checker"],
+    ["shared checker",{[CHECKER]:f[CHECKER]+"# changed\n"},CHECKER+": differs from the shared checker"],
+    ["shared description checker",{[PR_CHECKER]:f[PR_CHECKER]+"# changed\n"},PR_CHECKER+": differs from the shared checker"],
     ["shared workflow pin",{".github/workflows/file-maintainability.yml":f[".github/workflows/file-maintainability.yml"].replace(CHECKER_COMMIT,"0".repeat(40))},"commit of the shared checker"]
   ];
   return tests.filter(([_,patch,needle])=>!verify({...f,...patch}).some(e=>e.includes(needle))).map(([name])=>name);
@@ -74,7 +80,7 @@ if(errors.length||failures.length){
   console.error([...errors,...failures.map(x=>'Negative fixture failed: '+x)].join('\n'));
   process.exitCode=1;
 }else{
-  console.log('Documentation and static policy checks passed; all 14 negative fixtures detected their intended defect.');
+  console.log('Documentation and static policy checks passed; all 15 negative fixtures detected their intended defect.');
   if(process.env.SAF_VERIFY_INNER!=='1'){
     const neutralityFailures=runNeutralityTests(paths);
     if(neutralityFailures.length){

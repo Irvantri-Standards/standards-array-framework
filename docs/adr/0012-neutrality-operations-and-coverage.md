@@ -1,6 +1,6 @@
 # 0012. List every operation in the neutrality profile and record enforcing coverage
 
-- **Status:** Accepted, amended by [0015](0015-shared-file-size-checker.md)
+- **Status:** Accepted, amended by [0015](0015-shared-file-size-checker.md) and [0016](0016-shared-pull-request-description-check.md)
 - **Date:** 2026-12-25
 - **Effective date:** When the PR introducing this record is squash-merged into `main`.
 - **Amends:** the mapping in [ADR 0009](0009-neutrality-dispositions-and-pin.md), decision 3. Its two dispositions stay.
