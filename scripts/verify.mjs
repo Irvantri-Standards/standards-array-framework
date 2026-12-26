@@ -1,7 +1,20 @@
 // Dependency-free verification of tracked documentation and baseline policy.
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { ROOT, listTrackedFiles, exitOnGitError, runNeutralityTests } from './neutrality.test.mjs';
+// Identical copy of a file in standards-hub (ADR 0015). Update the copy, both values and the workflow pin together.
+const CHECKER='scripts/file_maintainability.py';
+const CHECKER_SHA256='8584f56103ba5f6355952d6d3b9a15f7ad58f7f49e52287758e98b9f32c87ddf';
+const CHECKER_COMMIT='22a33539c82c4e66f49b4ea30aa163ed929ef122';
+function checkSharedChecker(f){
+  const errors=[];
+  const copy=(f[CHECKER]||'').replace(/\r\n/g,'\n'); // A checkout may convert line endings.
+  if(createHash('sha256').update(copy).digest('hex')!==CHECKER_SHA256)errors.push(CHECKER+': differs from the shared checker; change it in standards-hub');
+  const pins=[...(f['.github/workflows/file-maintainability.yml']||'').matchAll(/standards-hub\/\.github\/workflows\/file-maintainability\.yml@(\S+)/g)].map(m=>m[1]);
+  if(pins.length!==1||pins[0]!==CHECKER_COMMIT)errors.push('File-size workflow must be pinned once, to the commit of the shared checker');
+  return errors;
+}
 function verify(f){
   const errors=[]; const has=p=>Object.prototype.hasOwnProperty.call(f,p)||Object.keys(f).some(k=>k.startsWith(p.replace(/\/$/,"")+"/"));
   const clean=s=>s.replace(/<!--[\s\S]*?-->/g,"").replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?^ {0,3}\1[ \t]*\r?$/gm,"");
@@ -26,6 +39,7 @@ function verify(f){
   if(/paths(?:-ignore)?:/.test(workflow))errors.push("Verify workflow must not filter paths");
   if(!f[".github/dependabot.yml"]?.includes('package-ecosystem: "github-actions"'))errors.push("Action dependency updates missing");
   for(const p of Object.keys(f))if(/(^|\/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|package\.json|requirements\.txt|poetry\.lock|uv\.lock)$/.test(p))errors.push("Dependency-free baseline changed; update profile and Verify policy: "+p);
+  errors.push(...checkSharedChecker(f));
   return errors;
 }
 function selfTests(f){
@@ -41,7 +55,9 @@ function selfTests(f){
     ["quoted path",{"AGENTS.md":f["AGENTS.md"]+"\n`missing/file.md`\n"},"missing quoted path"],
     ["skill copy",{".agents/skills/demo/SKILL.md":"one",".claude/skills/demo/SKILL.md":"two"},"Skill copy differs"],
     ["own section",{"AGENTS.md":f["AGENTS.md"]+"\nAGENTS.md §999\n"},"missing own section"],
-    ["anchor",{"README.md":f["README.md"]+"\n[bad](SAF-CORE.md#no-such-heading)\n"},"missing anchor"]
+    ["anchor",{"README.md":f["README.md"]+"\n[bad](SAF-CORE.md#no-such-heading)\n"},"missing anchor"],
+    ["shared checker",{[CHECKER]:f[CHECKER]+"# changed\n"},"differs from the shared checker"],
+    ["shared workflow pin",{".github/workflows/file-maintainability.yml":f[".github/workflows/file-maintainability.yml"].replace(CHECKER_COMMIT,"0".repeat(40))},"commit of the shared checker"]
   ];
   return tests.filter(([_,patch,needle])=>!verify({...f,...patch}).some(e=>e.includes(needle))).map(([name])=>name);
 }
@@ -58,7 +74,7 @@ if(errors.length||failures.length){
   console.error([...errors,...failures.map(x=>'Negative fixture failed: '+x)].join('\n'));
   process.exitCode=1;
 }else{
-  console.log('Documentation and static policy checks passed; all 12 negative fixtures detected their intended defect.');
+  console.log('Documentation and static policy checks passed; all 14 negative fixtures detected their intended defect.');
   if(process.env.SAF_VERIFY_INNER!=='1'){
     const neutralityFailures=runNeutralityTests(paths);
     if(neutralityFailures.length){
