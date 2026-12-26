@@ -1,0 +1,21 @@
+name: PR body check
+# Advisory: checks the description and the branch name of a pull request (ADR 0016).
+# The script reads the description from the event file as data and never runs it.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+
+jobs:
+  pr-body-check:
+    runs-on: ubuntu-24.04 # the environment that the neutrality profile claims
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check the description and the branch name on the claimed Python version
+        run: |
+          python3 -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version'
+          python3 scripts/pr_body_check.py

@@ -42,6 +42,13 @@
       "capability": "git-and-python",
       "optional": true,
       "acceptance": "The advisory report lists changed files above the size limits. Without Git, or with an unknown revision, it stops with a message and gives no result."
+    },
+    {
+      "id": "pull-request-check",
+      "environment": "ubuntu-python312",
+      "capability": "python",
+      "optional": true,
+      "acceptance": "The advisory check names each missing part of a pull request description. Without a platform table it stops with a message and gives no result."
     }
   ],
   "paths": [
@@ -146,6 +153,12 @@
       "operation": "file-size-report",
       "kind": "code",
       "decision": "D4"
+    },
+    {
+      "pattern": "scripts/pr_body_check.py",
+      "operation": "pull-request-check",
+      "kind": "code",
+      "decision": "D5"
     }
   ],
   "decisions": [
@@ -183,6 +196,15 @@
       "rationale": "Comparing Git revisions needs Git. The test starts Git and the current Python executable. Both find their files from their own location.",
       "alternative": "Reading the Git object store without Git was rejected: it would duplicate Git in a dependency-free repository.",
       "authority": "ADR-0012",
+      "disposition": "intrinsic"
+    },
+    {
+      "id": "D5",
+      "operation": "pull-request-check",
+      "boundary": "scripts/pr_body_check.py",
+      "rationale": "The names of retired platforms are data for the check. It starts no other program and finds AGENTS.md from its own location.",
+      "alternative": "Moving the names to AGENTS.md was rejected: the copies must stay identical in every repository.",
+      "authority": "ADR-0016",
       "disposition": "intrinsic"
     }
   ],
