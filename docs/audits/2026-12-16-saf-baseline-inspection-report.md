@@ -6,7 +6,7 @@ activity: Inspection
 subject_type: Repository
 subject_profile: repository
 date: "2026-12-16"
-status: Open
+status: Closed
 inspected_ref: "3b5314fdf0d3862deab9c898dc7a919fc7275c27"
 inspector: Repository Owner (evidence execution assisted by Antigravity)
 inspection_reviewer: Repository Owner
@@ -29,7 +29,7 @@ draft_pilot: false
 | **Subject Type** | `Repository` |
 | **Subjects** | `Irvantri-Standards/standards-array-framework` `main` at [`3b5314fdf0d3862deab9c898dc7a919fc7275c27`](https://github.com/Irvantri-Standards/standards-array-framework/tree/3b5314fdf0d3862deab9c898dc7a919fc7275c27): `SAF-CORE.md` (Draft `v0.5.0`), `docs/conformance-test-catalog.md` (50 cases), `scripts/saf-reference.mjs`, `scripts/saf-reference.test.mjs`, `docs/reference-harness.md`, `scripts/verify.mjs`, `AGENTS.md`, `docs/adr/0001`–`0002`, `docs/standards-conformance.md`, `.github/` templates/workflows/CODEOWNERS, and repository labels |
 | **Date** | `2026-12-16` |
-| **Status** | `Open` *(transitions to `Closed` upon Owner approval and central cadence registration)* |
+| **Status** | `Closed` on `2026-12-16`, after [Owner approval](https://github.com/Irvantri-Standards/standards-array-framework/pull/39#issuecomment-7769039943) and [central cadence registration](https://github.com/Irvantri-Standards/standards-design/pull/274). The status was updated here on `2026-12-26` |
 | **Inspected commit / version** | `3b5314fdf0d3862deab9c898dc7a919fc7275c27` (`SAF-CORE v0.5.0 Draft`) |
 | **Inspector** | Repository Owner (`Hary Irfantri`), with objective local verification and artifact checks executed by `Antigravity` per Owner direction (`2026-12-16T11:20:19Z`) |
 | **Inspection Reviewer** | Repository Owner (`Hary Irfantri`) |
@@ -121,8 +121,8 @@ None. Zero `Blocking` findings, zero `Required` findings, and zero open `Non-Con
 
 | Finding ID | Status | Closed on | Closure evidence | Confirmed by |
 | :--- | :--- | :--- | :--- | :--- |
-| `SAF-INSP-20261216-O01` | `Accepted Risk` | `2026-12-16` | `scripts/saf-reference.test.mjs` verified `50/50 PASS` on `3b5314f`; Draft status and `E05`/`E06` scope explicitly disclosed in `docs/reference-harness.md` and `AGENTS.md` | Repository Owner (pending PR merge approval) |
-| `SAF-INSP-20261216-O02` | `Accepted Risk` | `2026-12-16` | Preventive `H02` controls verified live in `AGENTS.md` and `.github/pull_request_template.md`; `#17` closed with Owner disposition [`#17#issuecomment-7768850280`](https://github.com/Irvantri-Standards/standards-array-framework/issues/17#issuecomment-7768850280) | Repository Owner (pending PR merge approval) |
+| `SAF-INSP-20261216-O01` | `Accepted Risk` | `2026-12-16` | `scripts/saf-reference.test.mjs` verified `50/50 PASS` on `3b5314f`; Draft status and `E05`/`E06` scope explicitly disclosed in `docs/reference-harness.md` and `AGENTS.md` | Repository Owner ([merge authorization](https://github.com/Irvantri-Standards/standards-array-framework/pull/39#issuecomment-7769039943)) |
+| `SAF-INSP-20261216-O02` | `Accepted Risk` | `2026-12-16` | Preventive `H02` controls verified live in `AGENTS.md` and `.github/pull_request_template.md`; `#17` closed with Owner disposition [`#17#issuecomment-7768850280`](https://github.com/Irvantri-Standards/standards-array-framework/issues/17#issuecomment-7768850280) | Repository Owner ([merge authorization](https://github.com/Irvantri-Standards/standards-array-framework/pull/39#issuecomment-7769039943)) |
 
 ## 10. Review Date
 
