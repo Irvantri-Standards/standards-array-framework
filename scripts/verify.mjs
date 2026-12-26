@@ -7,9 +7,9 @@ import { ROOT, listTrackedFiles, exitOnGitError, runNeutralityTests } from './ne
 const CHECKER='scripts/file_maintainability.py';
 const CHECKER_SHA256='8584f56103ba5f6355952d6d3b9a15f7ad58f7f49e52287758e98b9f32c87ddf';
 const CHECKER_COMMIT='22a33539c82c4e66f49b4ea30aa163ed929ef122';
-// Identical copy from standards-hub at 6d192cb70f07acf5779719c41bfc086220ef7755 (ADR 0016).
+// Identical copy from standards-hub at 705975f76d0bd8beff59539921d80f3ee0844189 (ADR 0016).
 const PR_CHECKER='scripts/pr_body_check.py';
-const PR_CHECKER_SHA256='5d973797594c113d8dcfc34d7b418b6bb1a5d595e1893b2af1f0fab98e3308e0';
+const PR_CHECKER_SHA256='1ac9cb6b3101308ee390e3f94fc82f657bea8492853b39c8c2fb6bbfdd84aa36';
 function checkSharedChecker(f){
   const errors=[];
   for(const [path,digest] of [[CHECKER,CHECKER_SHA256],[PR_CHECKER,PR_CHECKER_SHA256]]){
